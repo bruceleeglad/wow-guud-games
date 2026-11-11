@@ -52,15 +52,15 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-400 font-medium">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>{t('hero_feat_1')}</span>
+              <span>{t('hero_bullet_tos')}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Zap className="w-4 h-4 text-amber-400" />
-              <span>{t('hero_feat_2')}</span>
+              <span>{t('hero_bullet_lag')}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Bot className="w-4 h-4 text-indigo-400" />
-              <span>{t('hero_feat_3')}</span>
+              <span>{t('hero_bullet_ai')}</span>
             </div>
           </div>
 

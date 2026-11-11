@@ -26,6 +26,47 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://wow.guud.games/#website',
+      url: 'https://wow.guud.games',
+      name: 'WoW Guud Games',
+      description: 'Live Cross-Realm Arbitrage og AI Værktøjer til World of Warcraft',
+      publisher: {
+        '@type': 'Organization',
+        name: 'Guud Games',
+        url: 'https://guud.games',
+      },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'FlipRadar™',
+      applicationCategory: 'GameApplication',
+      operatingSystem: 'Web, Windows, macOS',
+      url: 'https://wow.guud.games/flipradar',
+      offers: {
+        '@type': 'Offer',
+        price: '39.00',
+        priceCurrency: 'DKK',
+        priceValidUntil: '2027-12-31',
+      },
+      description: 'Real-time cross-realm auction house arbitrage scanner for World of Warcraft.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Keep or Toss™',
+      applicationCategory: 'GameApplication',
+      operatingSystem: 'World of Warcraft 11.0.x / 1.15.x',
+      url: 'https://wow.guud.games/keep-or-toss',
+      softwareVersion: '1.0.1',
+      description: 'Universal in-game item scanner addon covering 100,000 WoW items in under 25 KB RAM.',
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -33,6 +74,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="da" className="dark scroll-smooth">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="bg-neutral-950 text-neutral-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-black">
         <SiteShell>{children}</SiteShell>
       </body>

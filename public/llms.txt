@@ -1,0 +1,19 @@
+# WoW Guud Games (wow.guud.games)
+> Advanced AI-driven intelligence and economy terminal for World of Warcraft players, goldmakers, and raid teams.
+
+## Platform Summary
+WoW Guud Games provides real-time cross-realm auction house arbitrage scanning, in-game item value assessment, and AI-powered post-wipe raid debriefs for World of Warcraft (WoW: Forever Classic+ and The War Within Retail).
+
+## Primary Tools & Pages
+
+- [Home Hub](https://wow.guud.games/): Overview of tools, community features, and trial registration.
+- [FlipRadar™ Live Arbitrage](https://wow.guud.games/flipradar): Real-time cross-realm auction house arbitrage scanner across EU and US realms. Identifies price spreads on BoE gear, battle pets, crafting materials, and recipes for legal Warband Bank transfers. Provides 1-click TradeSkillMaster (TSM) import strings.
+- [Keep or Toss™ Addon](https://wow.guud.games/keep-or-toss): Official WoW addon (CurseForge ID 1798498) and universal 100,000 item database. Categorizes all in-game items into VENDOR (grey junk), KEEP (quest/crafting), or AH FLIP (high-value BoE). Ultra-lightweight (<25 KB RAM).
+- [RaidBrain AI™](https://wow.guud.games/raidbrain): Automated post-wipe combat log debrief bot for Discord. Analyzes mechanics, dispels, and death logs in under 15 seconds.
+- [Pricing & 24h Free Trial](https://wow.guud.games/pricing): Transparent pricing with 24-hour instant free trial via Discord 1-Click OAuth. FlipRadar Pro is €4.99 / 39 DKK per month with 1-click self-serve cancellation.
+
+## Key Facts & Compliance
+- **Blizzard ToS Compliance:** 100% compliant. Uses only official World of Warcraft Lua APIs and Battle.net REST endpoints. No memory manipulation or background botting.
+- **Regions Supported:** European Union (EU) and Americas (US).
+- **CurseForge Addon:** Keep or Toss v1.0.1 (Project ID: 1798498).
+- **Pricing:** 24-Hour Free Trial, then 39 DKK (~€4.99) / month. Self-serve 1-click cancellation anytime.

@@ -1,0 +1,31 @@
+# Robots.txt for wow.guud.games
+User-agent: *
+Allow: /
+Disallow: /api/auth/
+Disallow: /api/checkout/
+Disallow: /api/subscription/
+
+# AI Search & LLM Crawlers (AI GEO Optimization)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Sitemap
+Sitemap: https://wow.guud.games/sitemap.xml

@@ -103,8 +103,8 @@ export default function KeepOrToss() {
         </div>
 
         <a
-          href="/addons/KeepOrToss-v1.0.0.zip"
-          download="KeepOrToss-v1.0.0.zip"
+          href="/addons/KeepOrToss-v1.0.1.zip"
+          download="KeepOrToss-v1.0.1.zip"
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20 shrink-0 self-start sm:self-auto cursor-pointer"
         >
           <Download className="w-4 h-4" />
