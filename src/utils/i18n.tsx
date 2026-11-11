@@ -97,7 +97,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     pricing_active_coupon: '25% Social discount active',
     pricing_security: 'Secure payment via Stripe • VAT included',
     pricing_cta_bundle: 'Get Champion All-Access',
-    pricing_cta_pro: 'Start 7-Day Free Trial',
+    pricing_cta_pro: 'Start 24-Hour Free Trial',
     pricing_cta_guild: 'Add to Discord Server',
 
     // FAQ
@@ -207,7 +207,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     pricing_active_coupon: '25% Social-Rabatt ist aktiv',
     pricing_security: 'Sichere Zahlung über Stripe • Inkl. MwSt.',
     pricing_cta_bundle: 'Champion-Zugang sichern',
-    pricing_cta_pro: '7 Tage kostenlos testen',
+    pricing_cta_pro: '24 Stunden kostenlos testen',
     pricing_cta_guild: 'Zu Discord hinzufügen',
 
     // FAQ
@@ -317,7 +317,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     pricing_active_coupon: '25% Réduction réseaux sociaux active',
     pricing_security: 'Paiement sécurisé via Stripe • TVA incluse',
     pricing_cta_bundle: 'Obtenir l\'Accès Champion',
-    pricing_cta_pro: 'Essai Gratuit de 7 Jours',
+    pricing_cta_pro: 'Essai Gratuit de 24 Heures',
     pricing_cta_guild: 'Ajouter à Discord',
 
     // FAQ
@@ -427,7 +427,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     pricing_active_coupon: '25% Descuento social activo',
     pricing_security: 'Pago seguro vía Stripe • IVA incluido',
     pricing_cta_bundle: 'Obtener Acceso Champion',
-    pricing_cta_pro: 'Prueba Gratis de 7 Días',
+    pricing_cta_pro: 'Prueba Gratis de 24 Horas',
     pricing_cta_guild: 'Añadir a Servidor de Discord',
 
     // FAQ
@@ -537,7 +537,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     pricing_active_coupon: '25% Social rabat er aktiv',
     pricing_security: 'Sikker betaling via Stripe • Dansk moms inkluderet',
     pricing_cta_bundle: 'Få Champion Adgang Nu',
-    pricing_cta_pro: 'Start 7 dages prøveperiode',
+    pricing_cta_pro: 'Start 24 timers prøveperiode',
     pricing_cta_guild: 'Tilføj til Discord Server',
 
     // FAQ
