@@ -71,21 +71,46 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     rb_btn_analyze: 'Analyze Combat Log',
     rb_btn_analyzing: 'Analyzing Log with AI...',
 
-    // Features
+    // Feature Pillars (with aliases)
     feat_1_title: 'Zero Addon Bloat',
     feat_1_desc: 'Unlike TradeSkillMaster (TSM) which eats 500 MB of RAM and doubles loading screens, our web app runs blisteringly fast in any browser tab.',
+    pillar_1_title: 'Zero Addon Bloat',
+    pillar_1_desc: 'Unlike TradeSkillMaster (TSM) which eats 500 MB of RAM and doubles loading screens, our web app runs blisteringly fast in any browser tab.',
+
     feat_2_title: 'Warband Cross-Realm Gold',
     feat_2_desc: 'Legally transfer items and gold between servers via Blizzards Warband Bank. Capitalize on massive price spreads between realms.',
+    pillar_2_title: 'Warband Cross-Realm Gold',
+    pillar_2_desc: 'Legally transfer items and gold between servers via Blizzards Warband Bank. Capitalize on massive price spreads between realms.',
+
     feat_3_title: 'Less Drama, More Kills',
     feat_3_desc: 'RaidBrain explains what went wrong objectively and diplomatically, so your roster can adjust tactics without voice chat arguments.',
+    pillar_3_title: 'Less Drama, More Kills',
+    pillar_3_desc: 'RaidBrain explains what went wrong objectively and diplomatically, so your roster can adjust tactics without voice chat arguments.',
 
     // Pricing
     pricing_badge: 'Fair & Transparent Pricing',
     pricing_title: 'Earn Your Monthly Cost Back in a Single Night',
     pricing_desc: 'A single successful snipe or one avoided repair-bill wipe covers your cost immediately. Cancel anytime in one click.',
-    pricing_cta_bundle: 'Get Champion Access Now',
+    pricing_viral_badge: 'VIRAL DISCOUNT CAMPAIGN',
+    pricing_viral_desc: 'Share on Instagram Story or TikTok – Get 25% off instantly!',
+    pricing_viral_btn: 'UNLOCK 25% OFF',
+    pricing_active_coupon: '25% Social discount active',
+    pricing_security: 'Secure payment via Stripe • VAT included',
+    pricing_cta_bundle: 'Get Champion All-Access',
     pricing_cta_pro: 'Start 7-Day Free Trial',
     pricing_cta_guild: 'Add to Discord Server',
+
+    // FAQ
+    faq_title: 'Frequently Asked Questions',
+    faq_q1: 'Is it 100% compliant with Blizzard ToS?',
+    faq_a1: 'Yes, 100%. We only consume Blizzard\'s official Battle.net Game Data API and public Warcraft Logs endpoints. No memory scanning or game client files are modified.',
+    faq_q2: 'Does it work on both WoW: Forever and Retail?',
+    faq_a2: 'Yes! Keep or Toss includes specific Classic+ database tables (level 60 cap, new recipes and ingredients), while FlipRadar and RaidBrain work across Classic+, Classic Era, and The War Within.',
+    faq_q3: 'How does the Discord Bot work?',
+    faq_a3: 'Simply invite the RaidBrain bot to your Discord server and paste your Warcraft Logs guild link. When a log is uploaded during your raid, the bot posts an objective 3-point debrief in under 15 seconds.',
+
+    // Footer
+    footer_brand: 'Part of Guud Games & Bruce Ventures',
 
     // Social Modal
     modal_badge: 'Viral Social Rewards',
@@ -155,35 +180,60 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     rb_btn_analyze: 'Kampf-Log analysieren',
     rb_btn_analyzing: 'Analysiere Log mit KI...',
 
-    // Features
+    // Feature Pillars (with aliases)
     feat_1_title: 'Kein Addon-Bloat',
     feat_1_desc: 'Anders als TradeSkillMaster (TSM), das 500 MB RAM frisst und Ladebildschirme verlängert, läuft unser Web-Tool blitzschnell im Browser.',
+    pillar_1_title: 'Kein Addon-Bloat',
+    pillar_1_desc: 'Anders als TradeSkillMaster (TSM), das 500 MB RAM frisst und Ladebildschirme verlängert, läuft unser Web-Tool blitzschnell im Browser.',
+
     feat_2_title: 'Kriegsmeuten Realm-Gold',
-    feat_2_desc: 'Verschiebe Gold und Items legal zwischen Servern via Blizzards Kriegsmeuten-Bank. Nutze gigantische Preisunterschiede.',
+    feat_2_desc: 'Verschiebe Gold und Items völlig legal zwischen Realms dank Blizzards Kriegsmeuten-Bank. Nutze gigantische Preisunterschiede.',
+    pillar_2_title: 'Kriegsmeuten Realm-Gold',
+    pillar_2_desc: 'Verschiebe Gold und Items völlig legal zwischen Realms dank Blizzards Kriegsmeuten-Bank. Nutze gigantische Preisunterschiede.',
+
     feat_3_title: 'Weniger Drama, Mehr Kills',
-    feat_3_desc: 'RaidBrain erklärt sachlich und diplomatisch, woran es lag, sodass der Raid Taktiken ohne Streit anpassen kann.',
+    feat_3_desc: 'RaidBrain analysiert Wipes sachlich und diplomatisch, damit der Raid ohne Streit im Voice-Chat Anpassungen vornehmen kann.',
+    pillar_3_title: 'Weniger Drama, Mehr Kills',
+    pillar_3_desc: 'RaidBrain analysiert Wipes sachlich und diplomatisch, damit der Raid ohne Streit im Voice-Chat Anpassungen vornehmen kann.',
 
     // Pricing
     pricing_badge: 'Faire & Transparente Preise',
-    pricing_title: 'Hole die Monatsgebühr an einem einzigen Abend wieder rein',
-    pricing_desc: 'Ein einzelner gelungener AH-Snipe oder ein ersparter Reppkosten-Wipe deckt die Kosten sofort ab. Jederzeit kündbar.',
-    pricing_cta_bundle: 'Champion Zugang Sichern',
-    pricing_cta_pro: '7 Tage Kostenlos Testen',
-    pricing_cta_guild: 'Zu Discord Hinzufügen',
+    pricing_title: 'Hole deine Monatskosten in einer einzigen Nacht wieder rein',
+    pricing_desc: 'Ein einziger erfolgreicher Snipe oder ein vermiedener Repair-Wipe deckt die Kosten sofort. Jederzeit mit einem Klick kündbar.',
+    pricing_viral_badge: 'VIRALE RABATT-AKTION',
+    pricing_viral_desc: 'Auf Instagram Story oder TikTok teilen – Sofort 25% Rabatt sichern!',
+    pricing_viral_btn: '25% RABATT FREISCHALTEN',
+    pricing_active_coupon: '25% Social-Rabatt ist aktiv',
+    pricing_security: 'Sichere Zahlung über Stripe • Inkl. MwSt.',
+    pricing_cta_bundle: 'Champion-Zugang sichern',
+    pricing_cta_pro: '7 Tage kostenlos testen',
+    pricing_cta_guild: 'Zu Discord hinzufügen',
+
+    // FAQ
+    faq_title: 'Häufig gestellte Fragen (FAQ)',
+    faq_q1: 'Ist es zu 100% konform mit den Blizzard ToS?',
+    faq_a1: 'Ja, zu 100%. Wir nutzen ausschließlich Blizzards offizielle Battle.net Game Data API und öffentliche Warcraft Logs Endpunkte. Keine Modifikation von Spieldateien oder Arbeitsspeicher.',
+    faq_q2: 'Funktioniert es sowohl auf WoW: Forever als auch auf Retail?',
+    faq_a2: 'Ja! Keep or Toss enthält spezifische Classic+ Datenbanktabellen (Level 60 Cap, neue Rezepte und Zutaten), während FlipRadar und RaidBrain auf Classic+, Classic Era und The War Within laufen.',
+    faq_q3: 'Wie funktioniert der Discord Bot?',
+    faq_a3: 'Lade einfach den RaidBrain Bot auf deinen Discord-Server ein und hinterlege deine Warcraft Logs Gilden-URL. Sobald ein Log hochgeladen wird, postet der Bot in unter 15 Sekunden ein 3-Punkte-Debrief.',
+
+    // Footer
+    footer_brand: 'Ein Teil von Guud Games & Bruce Ventures',
 
     // Social Modal
-    modal_badge: 'Virale Social Belohnung',
-    modal_title: '25% Rabatt auf Alles Sichern',
-    modal_desc: 'Teile eine Story auf Instagram oder ein TikTok-Video und schalte sofort 25% Rabatt auf alle Abos frei.',
+    modal_badge: 'Virale Social Rewards',
+    modal_title: '25% Rabatt auf alles erhalten',
+    modal_desc: 'Teile mit deinem Netzwerk auf Instagram Story oder TikTok und schalte sofort 25% Rabatt auf alle Abonnements frei.',
     modal_tab_ig: 'Instagram Story',
     modal_tab_tt: 'TikTok Video',
-    modal_btn_verify: 'Verifizieren & 25% Rabatt Holen',
+    modal_btn_verify: 'Verifizieren & 25% Rabatt freischalten',
   },
 
   fr: {
     // Top banner
     banner_live: 'WoW: Forever Est En Ligne !',
-    banner_desc: 'Keep or Toss™ mis à jour avec les 1 000+ nouvelles recettes Classic+.',
+    banner_desc: 'Keep or Toss™ mis à jour avec plus de 1 000 nouvelles recettes et objets Classic+.',
     banner_social: 'Partagez sur IG/TikTok & Économisez 25%',
 
     // Nav
@@ -195,24 +245,24 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     nav_social_btn: 'Obtenir -25%',
 
     // Hero
-    hero_badge: 'La boîte à outils WoW nouvelle génération',
-    hero_title_1: 'Gagnez Plus de Po.',
-    hero_title_2: 'Évitez les Wipes Inutiles.',
-    hero_desc: 'Outils nouvelle génération conçus pour WoW: Forever (Classic+) et The War Within. Scannez vos sacs avec Keep or Toss, flippez entre royaumes avec FlipRadar et analysez vos wipes en 15 secondes avec l\'IA.',
+    hero_badge: 'La boîte à outils WoW nouvelle génération réunie',
+    hero_title_1: 'Gagnez Plus De Pièces D\'Or.',
+    hero_title_2: 'Évitez Les Wipes Inutiles.',
+    hero_desc: 'Outils conçus spécifiquement pour WoW: Forever (Classic+) et The War Within. Scannez vos sacs avec Keep or Toss, profitez de l\'arbitrage inter-royaumes avec FlipRadar et obtenez des débriefings IA en 15 secondes.',
     hero_bullet_tos: '100% Conforme aux CGU Blizzard',
-    hero_bullet_lag: '0% Lag en jeu (Cloud)',
-    hero_bullet_ai: 'Propulsé par DeepSeek & Claude',
+    hero_bullet_lag: '0% Latence en Jeu (Exécuté dans le Cloud)',
+    hero_bullet_ai: 'Propulsé par Claude & DeepSeek AI',
 
     // Tabs
     tab_1: '1. Scanner Keep or Toss™',
     tab_2: '2. Arbitrage FlipRadar™',
-    tab_3: '3. Débrief RaidBrain AI™',
+    tab_3: '3. Débriefing RaidBrain AI™',
 
     // Keep or Toss
-    kt_subtitle: 'Base de Données d\'Objets WoW: Forever & Classic',
+    kt_subtitle: 'Base de données d\'objets WoW: Forever & Classic',
     kt_title: 'Scanner Keep or Toss™',
-    kt_desc: 'Ne vendez plus jamais d\'objets précieux à un PNJ pour 20 pièces de cuivre. Tapez un objet pour une réponse instantanée.',
-    kt_search_ph: 'Rechercher ex. "Acide larvaire", "Étoffes gangrenées", "Bâton de Jordan"...',
+    kt_desc: 'Ne vendez plus jamais d\'objets de quête ou d\'artisanat précieux pour 20 pièces de cuivre. Tapez un objet pour une réponse instantanée.',
+    kt_search_ph: 'Rechercher ex. "Acide larvaire", "Étoffe de tisse-sort", "Bâton de Jordan"...',
     cat_all: 'Tous',
     cat_crafting: 'Artisanat',
     cat_quest: 'Objet de Quête',
@@ -221,53 +271,78 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
 
     // FlipRadar
     fr_subtitle: 'Scanner Inter-Royaumes Bataillon',
-    fr_title: 'FlipRadar™ Arbitrage en Direct',
-    fr_desc: 'Scans en temps réel des hôtels des ventes connectés. Achetez bas sur un royaume, revendez cher via la banque de bataillon.',
-    fr_feed_active: 'Flux Live UE Actif',
+    fr_title: 'Arbitrage Live FlipRadar™',
+    fr_desc: 'Analyse en direct des hôtels des ventes connectés de Blizzard. Achetez à bas prix sur un royaume, revendez cher via la banque de bataillon.',
+    fr_feed_active: 'Flux Live EU Actif',
     fr_buy_on: 'Acheter sur',
     fr_sell_on: 'Vendre sur',
-    fr_est_profit: 'Bénéfice estimé',
+    fr_est_profit: 'Profit Estimé',
     fr_mins_ago: 'min',
     fr_volume: 'Volume',
 
     // RaidBrain
     rb_subtitle: 'Assistant Post-Wipe IA & Bot Discord',
-    rb_title: 'RaidBrain AI™ Débrief de Combat',
-    rb_desc: 'Fini les silences gênants ou les engueulades après un wipe à 4%. Obtenez un résumé objectif en 3 points directement sur Discord.',
-    rb_add_discord: 'Ajouter au serveur Discord',
+    rb_title: 'Débriefing de Combat RaidBrain AI™',
+    rb_desc: 'Fini les silences gênants et les reproches après un wipe à 4%. Obtenez une synthèse IA objective en 3 points directement sur Discord.',
+    rb_add_discord: 'Ajouter au Serveur Discord',
     rb_log_ph: 'Coller l\'URL Warcraft Logs (ex. https://warcraftlogs.com/reports/...)',
     rb_btn_analyze: 'Analyser le Journal de Combat',
     rb_btn_analyzing: 'Analyse IA en cours...',
 
-    // Features
+    // Feature Pillars (with aliases)
     feat_1_title: 'Zéro Surcharge Addon',
-    feat_1_desc: 'Contrairement à TSM qui consomme 500 Mo de RAM et rallonge les temps de chargement, notre outil s\'exécute instantanément sur le Web.',
+    feat_1_desc: 'Contrairement à TradeSkillMaster (TSM) qui consomme 500 Mo de RAM et double les temps de chargement, notre application web fonctionne instantanément dans votre navigateur.',
+    pillar_1_title: 'Zéro Surcharge Addon',
+    pillar_1_desc: 'Contrairement à TradeSkillMaster (TSM) qui consomme 500 Mo de RAM et double les temps de chargement, notre application web fonctionne instantanément dans votre navigateur.',
+
     feat_2_title: 'Or Inter-Royaumes Bataillon',
-    feat_2_desc: 'Transférez légalement or et objets entre serveurs grâce à la Banque de Bataillon. Exploitez les écarts de prix massifs.',
-    feat_3_title: 'Moins de Drama, Plus de Kills',
-    feat_3_desc: 'RaidBrain explique objectivement la cause des wipes pour ajuster la tactique sans disputes vocales.',
+    feat_2_desc: 'Transférez légalement vos objets et pièces d\'or entre royaumes grâce à la Banque de Bataillon Blizzard. Profitez des écarts de prix.',
+    pillar_2_title: 'Or Inter-Royaumes Bataillon',
+    pillar_2_desc: 'Transférez légalement vos objets et pièces d\'or entre royaumes grâce à la Banque de Bataillon Blizzard. Profitez des écarts de prix.',
+
+    feat_3_title: 'Moins de Drame, Plus de Victoires',
+    feat_3_desc: 'RaidBrain explique diplomatiquement et objectivement les causes des wipes, permettant à votre guilde d\'ajuster ses tactiques sans disputes en vocal.',
+    pillar_3_title: 'Moins de Drame, Plus de Victoires',
+    pillar_3_desc: 'RaidBrain explique diplomatiquement et objectivement les causes des wipes, permettant à votre guilde d\'ajuster ses tactiques sans disputes en vocal.',
 
     // Pricing
-    pricing_badge: 'Tarification Juste et Transparente',
-    pricing_title: 'Rentabilisé en Une Seule Soirée',
-    pricing_desc: 'Un seul bon snipe à l\'HV ou une facture de réparation évitée couvre immédiatement l\'abonnement. Sans engagement.',
+    pricing_badge: 'Tarification Claire & Transparente',
+    pricing_title: 'Rentabilisez votre abonnement en une seule soirée',
+    pricing_desc: 'Un seul snipe réussi ou un seul wipe évité rembourse immédiatement le coût. Résiliation en 1 clic à tout moment.',
+    pricing_viral_badge: 'CAMPAGNE DE RÉDUCTION VIRALE',
+    pricing_viral_desc: 'Partagez sur Instagram Story ou TikTok – Obtenez 25% de réduction immédiate !',
+    pricing_viral_btn: 'DÉBLOQUER 25% DE RÉDUCTION',
+    pricing_active_coupon: '25% Réduction réseaux sociaux active',
+    pricing_security: 'Paiement sécurisé via Stripe • TVA incluse',
     pricing_cta_bundle: 'Obtenir l\'Accès Champion',
     pricing_cta_pro: 'Essai Gratuit de 7 Jours',
     pricing_cta_guild: 'Ajouter à Discord',
 
+    // FAQ
+    faq_title: 'Foire Aux Questions',
+    faq_q1: 'Est-ce 100% conforme aux conditions d\'utilisation de Blizzard ?',
+    faq_a1: 'Oui, à 100%. Nous utilisons uniquement l\'API officielle Battle.net de Blizzard et les endpoints publics de Warcraft Logs. Aucune modification de la mémoire ou des fichiers du jeu.',
+    faq_q2: 'Est-ce compatible avec WoW: Forever et Retail ?',
+    faq_a2: 'Oui ! Keep or Toss inclut des tables de données spécifiques à Classic+ (niveau 60, nouvelles recettes), tandis que FlipRadar et RaidBrain fonctionnent sur Classic+, Classic Era et The War Within.',
+    faq_q3: 'Comment fonctionne le bot Discord ?',
+    faq_a3: 'Invitez simplement le bot RaidBrain sur votre serveur Discord et renseignez l\'URL Warcraft Logs de votre guilde. Quand un log est envoyé, le bot publie un débriefing en 3 points en moins de 15 secondes.',
+
+    // Footer
+    footer_brand: 'Une division de Guud Games & Bruce Ventures',
+
     // Social Modal
-    modal_badge: 'Récompense Sociale Virale',
-    modal_title: 'Obtenez -25% sur Tout',
-    modal_desc: 'Partagez une Story Instagram ou une vidéo TikTok et débloquez instantanément 25% de réduction.',
-    modal_tab_ig: 'Story Instagram',
+    modal_badge: 'Récompenses Virales',
+    modal_title: 'Obtenez 25% de Réduction sur Tout',
+    modal_desc: 'Partagez avec votre réseau sur Instagram Story ou TikTok et débloquez instantanément 25% de remise sur tous les forfaits.',
+    modal_tab_ig: 'Instagram Story',
     modal_tab_tt: 'Vidéo TikTok',
-    modal_btn_verify: 'Vérifier & Débloquer 25%',
+    modal_btn_verify: 'Vérifier & Débloquer 25% de Réduction',
   },
 
   es: {
     // Top banner
     banner_live: '¡WoW: Forever Ya Está Disponible!',
-    banner_desc: 'Keep or Toss™ actualizado con más de 1.000 nuevas recetas e ítems de Classic+.',
+    banner_desc: 'Keep or Toss™ actualizado con más de 1.000 nuevas recetas y objetos Classic+.',
     banner_social: 'Comparte en IG/TikTok y Ahorra 25%',
 
     // Nav
@@ -275,83 +350,108 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     nav_flipradar: 'FlipRadar™',
     nav_raidbrain: 'RaidBrain AI™',
     nav_pricing: 'Precios',
-    nav_try_free: 'Prueba Gratis',
+    nav_try_free: 'Probar Gratis',
     nav_social_btn: '25% Descuento',
 
     // Hero
-    hero_badge: 'El kit de herramientas de WoW de nueva generación',
+    hero_badge: 'Las herramientas de WoW de próxima generación en un solo lugar',
     hero_title_1: 'Gana Más Oro.',
-    hero_title_2: 'Evita Wipes Inútiles.',
-    hero_desc: 'Herramientas de vanguardia diseñadas específicamente para WoW: Forever (Classic+) y The War Within. Escanea tus bolsas, encuentra arbitrajes entre reinos y analiza wipes con IA en 15 segundos.',
-    hero_bullet_tos: '100% Conforme a ToS de Blizzard',
-    hero_bullet_lag: '0% Lag en el Juego (En la Nube)',
-    hero_bullet_ai: 'Impulsado por DeepSeek & Claude',
+    hero_title_2: 'Evita Wipes Innecesarios.',
+    hero_desc: 'Herramientas inteligentes diseñadas específicamente para WoW: Forever (Classic+) y The War Within. Escanea tus bolsas con Keep or Toss, haz arbitraje entre reinos con FlipRadar y obtén análisis de wipes por IA en 15 segundos.',
+    hero_bullet_tos: '100% Conforme a los Términos de Blizzard',
+    hero_bullet_lag: '0% Retardo en Juego (Ejecutado en la nube)',
+    hero_bullet_ai: 'Impulsado por DeepSeek y Claude AI',
 
     // Tabs
     tab_1: '1. Escáner Keep or Toss™',
     tab_2: '2. Arbitraje FlipRadar™',
-    tab_3: '3. Débrief RaidBrain AI™',
+    tab_3: '3. Análisis RaidBrain AI™',
 
     // Keep or Toss
-    kt_subtitle: 'Base de Datos de Ítems de WoW: Forever & Classic',
+    kt_subtitle: 'Base de datos de objetos WoW: Forever y Classic',
     kt_title: 'Escáner Keep or Toss™',
-    kt_desc: 'Nunca vuelvas a vender objetos valiosos al vendedor por 20 cobres. Escribe un ítem para obtener respuesta inmediata.',
-    kt_search_ph: 'Buscar ej. "Ácido larvario", "Paño vil", "Colmillo de jabalí", "Bastón de Jordan"...',
+    kt_desc: 'Nunca vuelvas a vender objetos valiosos de profesión o misión por 20 cobres. Escribe un objeto para una respuesta instantánea.',
+    kt_search_ph: 'Buscar ej. "Ácido larvario", "Paño vil", "Colmillo de jabalí", "Bastón de Jordán"...',
     cat_all: 'Todos',
     cat_crafting: 'Profesión',
-    cat_quest: 'Misión',
+    cat_quest: 'Objeto de Misión',
     cat_consumable: 'Consumible',
     cat_gear: 'Equipo',
 
     // FlipRadar
-    fr_subtitle: 'Escáner Entre Reinos de Banda Guerrera',
-    fr_title: 'FlipRadar™ Arbitraje en Vivo',
-    fr_desc: 'Escaneos en tiempo real de casas de subastas conectadas. Compra barato en un reino y vende caro mediante la banca de banda guerrera.',
-    fr_feed_active: 'Feed UE Activo',
+    fr_subtitle: 'Escáner Inter-Reinos de Tropa',
+    fr_title: 'Arbitraje en Vivo FlipRadar™',
+    fr_desc: 'Escaneo en tiempo real de las casas de subastas conectadas de Blizzard. Compra barato en un reino y vende caro mediante la Banca de Tropa.',
+    fr_feed_active: 'Feed Live EU Activo',
     fr_buy_on: 'Comprar en',
     fr_sell_on: 'Vender en',
-    fr_est_profit: 'Beneficio est.',
-    fr_mins_ago: 'minutos',
+    fr_est_profit: 'Beneficio Estimado',
+    fr_mins_ago: 'min',
     fr_volume: 'Volumen',
 
     // RaidBrain
-    rb_subtitle: 'Asistente IA Post-Wipe & Bot de Discord',
-    rb_title: 'RaidBrain AI™ Análisis de Combate',
-    rb_desc: 'Se acabaron los silencios incómodos y las quejas tras un wipe al 4%. Recibe un análisis objetivo en 3 puntos directamente en Discord.',
-    rb_add_discord: 'Añadir al Servidor de Discord',
-    rb_log_ph: 'Pegar URL de Warcraft Logs (ej. https://warcraftlogs.com/reports/...)',
+    rb_subtitle: 'Asistente IA Post-Wipe y Bot de Discord',
+    rb_title: 'Análisis de Combate RaidBrain AI™',
+    rb_desc: 'Se acabó el silencio incómodo o las discusiones tras un wipe al 4%. Obtén un informe objetivo de 3 puntos en Discord en 15 segundos.',
+    rb_add_discord: 'Añadir a Servidor de Discord',
+    rb_log_ph: 'Pegar enlace de Warcraft Logs (ej. https://warcraftlogs.com/reports/...)',
     rb_btn_analyze: 'Analizar Registro de Combate',
-    rb_btn_analyzing: 'Analizando Log con IA...',
+    rb_btn_analyzing: 'Analizando con IA...',
 
-    // Features
+    // Feature Pillars (with aliases)
     feat_1_title: 'Cero Sobrecarga de Addons',
-    feat_1_desc: 'A diferencia de TSM, que consume 500 MB de RAM y alarga las pantallas de carga, nuestra herramienta web funciona a máxima velocidad.',
-    feat_2_title: 'Oro Entre Reinos con Banda Guerrera',
-    feat_2_desc: 'Transfiere oro y objetos legalmente entre reinos mediante el Banco de Banda Guerrera. Aprovecha diferencias enormes de precios.',
-    feat_3_title: 'Menos Drama, Más Kills',
-    feat_3_desc: 'RaidBrain explica las causas del wipe con diplomacia para ajustar tácticas sin discusiones de voz.',
+    feat_1_desc: 'A diferencia de TradeSkillMaster (TSM) que consume 500 MB de RAM y alarga las pantallas de carga, nuestra web funciona rapidísimo en tu navegador.',
+    pillar_1_title: 'Cero Sobrecarga de Addons',
+    pillar_1_desc: 'A diferencia de TradeSkillMaster (TSM) que consume 500 MB de RAM y alarga las pantallas de carga, nuestra web funciona rapidísimo en tu navegador.',
+
+    feat_2_title: 'Oro Inter-Reinos con Banca de Tropa',
+    feat_2_desc: 'Transfiere oro y objetos legalmente entre servidores gracias a la Banca de Tropa de Blizzard. Aprovecha diferencias de precio masivas.',
+    pillar_2_title: 'Oro Inter-Reinos con Banca de Tropa',
+    pillar_2_desc: 'Transfiere oro y objetos legalmente entre servidores gracias a la Banca de Tropa de Blizzard. Aprovecha diferencias de precio masivas.',
+
+    feat_3_title: 'Menos Discusiones, Más Kills',
+    feat_3_desc: 'RaidBrain explica objetiva y diplomáticamente qué falló en el combate, para que la hermandad ajuste tácticas sin peleas en el chat de voz.',
+    pillar_3_title: 'Menos Discusiones, Más Kills',
+    pillar_3_desc: 'RaidBrain explica objetiva y diplomáticamente qué falló en el combate, para que la hermandad ajuste tácticas sin peleas en el chat de voz.',
 
     // Pricing
     pricing_badge: 'Precios Justos y Transparentes',
-    pricing_title: 'Recupera el Coste en una Sola Noche',
-    pricing_desc: 'Un solo snipe exitoso o un wipe evitado cubre la suscripción de inmediato. Cancela cuando quieras.',
+    pricing_title: 'Recupera tu cuota mensual en una sola noche',
+    pricing_desc: 'Un solo snipe exitoso o un wipe evitado cubre el coste de inmediato. Cancela en cualquier momento con un solo clic.',
+    pricing_viral_badge: 'CAMPAÑA DE DESCUENTO VIRAL',
+    pricing_viral_desc: '¡Comparte en Instagram Story o TikTok y obtén 25% de descuento al instante!',
+    pricing_viral_btn: 'DESBLOQUEAR 25% DE DESCUENTO',
+    pricing_active_coupon: '25% Descuento social activo',
+    pricing_security: 'Pago seguro vía Stripe • IVA incluido',
     pricing_cta_bundle: 'Obtener Acceso Champion',
     pricing_cta_pro: 'Prueba Gratis de 7 Días',
-    pricing_cta_guild: 'Añadir a Discord',
+    pricing_cta_guild: 'Añadir a Servidor de Discord',
+
+    // FAQ
+    faq_title: 'Preguntas Frecuentes',
+    faq_q1: '¿Es 100% legal según los términos de Blizzard?',
+    faq_a1: 'Sí, al 100%. Solo utilizamos la API oficial Battle.net de Blizzard y los endpoints públicos de Warcraft Logs. No modificamos memoria ni archivos del juego.',
+    faq_q2: '¿Funciona tanto en WoW: Forever como en Retail?',
+    faq_a2: '¡Sí! Keep or Toss incluye bases de datos específicas de Classic+ (límite nivel 60, nuevas recetas), mientras que FlipRadar y RaidBrain funcionan en Classic+, Classic Era y The War Within.',
+    faq_q3: '¿Cómo funciona el bot de Discord?',
+    faq_a3: 'Simplemente invita al bot RaidBrain a tu servidor de Discord y pega el enlace de Warcraft Logs de tu hermandad. Cuando se suba el registro, el bot publicará un resumen en 3 puntos en menos de 15 segundos.',
+
+    // Footer
+    footer_brand: 'Parte de Guud Games y Bruce Ventures',
 
     // Social Modal
-    modal_badge: 'Recompensa Social Viral',
-    modal_title: 'Consigue 25% de Descuento en Todo',
-    modal_desc: 'Comparte una Historia de Instagram o un vídeo en TikTok y desbloquea un 25% de descuento al instante.',
-    modal_tab_ig: 'Historia de Instagram',
+    modal_badge: 'Recompensas Sociales Virales',
+    modal_title: 'Obtén un 25% de Descuento en Todo',
+    modal_desc: 'Comparte con tu comunidad en Instagram Story o TikTok y desbloquea al instante un 25% de descuento en todos los planes.',
+    modal_tab_ig: 'Instagram Story',
     modal_tab_tt: 'Vídeo de TikTok',
-    modal_btn_verify: 'Verificar y Desbloquear 25%',
+    modal_btn_verify: 'Verificar y Desbloquear 25% Descuento',
   },
 
   da: {
     // Top banner
     banner_live: 'WoW: Forever Er Live!',
-    banner_desc: 'Keep or Toss™ opdateret med samtlige nye Classic+ opskrifter og items.',
+    banner_desc: 'Keep or Toss™ opdateret med samtlige 1.000+ nye Classic+ opskrifter og råvarer.',
     banner_social: 'Del på IG/TikTok & Spar 25%',
 
     // Nav
@@ -364,8 +464,8 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
 
     // Hero
     hero_badge: 'Fremtidens WoW værktøjer samlet ét sted',
-    hero_title_1: 'Tjen mere guld.',
-    hero_title_2: 'Undgå dumme wipes.',
+    hero_title_1: 'Tjen Mere Guld.',
+    hero_title_2: 'Undgå Dumme Wipes.',
     hero_desc: 'Avancerede værktøjer bygget specifikt til WoW: Forever (Classic+) og The War Within. Scan taskerne med Keep or Toss, snip på tværs af realms med FlipRadar, og få AI-forklaring på dine wipes.',
     hero_bullet_tos: '100% Blizzard ToS Sikker',
     hero_bullet_lag: '0% Spil-lag (Kører i skyen)',
@@ -407,21 +507,46 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     rb_btn_analyze: 'Analyser Combat Log',
     rb_btn_analyzing: 'Analyserer med AI...',
 
-    // Features
+    // Feature Pillars (with aliases)
     feat_1_title: 'Ingen Addon Bloat',
     feat_1_desc: 'Modsat TradeSkillMaster (TSM) der sluger 500 MB RAM og gør loading-skærme uendelige, kører vores analyse i en lynhurtig browser-fane.',
+    pillar_1_title: 'Ingen Addon Bloat',
+    pillar_1_desc: 'Modsat TradeSkillMaster (TSM) der sluger 500 MB RAM og gør loading-skærme uendelige, kører vores analyse i en lynhurtig browser-fane.',
+
     feat_2_title: 'Warband Cross-Realm Guld',
     feat_2_desc: 'Flyt guld og varer mellem servere lovligt via Blizzards nye Warband Bank. Find store prisforskelle mellem servere.',
+    pillar_2_title: 'Warband Cross-Realm Guld',
+    pillar_2_desc: 'Flyt guld og varer mellem servere lovligt via Blizzards nye Warband Bank. Find store prisforskelle mellem servere.',
+
     feat_3_title: 'Mindre Drama, Flere Kills',
     feat_3_desc: 'RaidBrain forklarer objektivt og diplomatisk hvad der gik galt, så guilden kan justere taktikken uden skænderier i voice-chatten.',
+    pillar_3_title: 'Mindre Drama, Flere Kills',
+    pillar_3_desc: 'RaidBrain forklarer objektivt og diplomatisk hvad der gik galt, så guilden kan justere taktikken uden skænderier i voice-chatten.',
 
     // Pricing
     pricing_badge: 'Fair & Gennemsigtig Prissætning',
     pricing_title: 'Tjen din månedspris hjem på én enkelt aften',
     pricing_desc: 'Et enkelt vellykket snipe eller et sparet repair-bill wipe dækker omkostningen med det samme. Ingen binding.',
+    pricing_viral_badge: 'VIRAL RABAT KAMPAGNE',
+    pricing_viral_desc: 'Del på Instagram Story eller TikTok – Få 25% rabat med det samme!',
+    pricing_viral_btn: 'LÅS 25% RABAT OP',
+    pricing_active_coupon: '25% Social rabat er aktiv',
+    pricing_security: 'Sikker betaling via Stripe • Dansk moms inkluderet',
     pricing_cta_bundle: 'Få Champion Adgang Nu',
     pricing_cta_pro: 'Start 7 dages prøveperiode',
     pricing_cta_guild: 'Tilføj til Discord Server',
+
+    // FAQ
+    faq_title: 'Ofte Stillede Spørgsmål',
+    faq_q1: 'Er det lovligt ifølge Blizzard ToS?',
+    faq_a1: 'Ja, 100%. Vi anvender kun Blizzards officielle Battle.net Game Data API og Warcraft Logs offentlige endpoints. Der foretages ingen modifikation af WoW-klientens hukommelse eller filer.',
+    faq_q2: 'Fungerer det både på WoW: Forever og Retail?',
+    faq_a2: 'Ja! Keep or Toss indeholder specifikke Forever / Classic+ tabeller (level 60 cap, nye zones og opskrifter), mens FlipRadar og RaidBrain fungerer på tværs af både Forever, Classic og The War Within.',
+    faq_q3: 'Hvordan virker Discord botten?',
+    faq_a3: 'Du inviterer blot RaidBrain botten til jeres Discord server og indtaster jeres Warcraft Logs guild-URL. Når loggen uploades under raidet, poster botten automatisk et lynhurtigt 3-punkts debrief.',
+
+    // Footer
+    footer_brand: 'En del af Guud Games & Bruce Ventures',
 
     // Social Modal
     modal_badge: 'Viral Social Rewards',
@@ -469,7 +594,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return DICTIONARY[lang]?.[key] || DICTIONARY['en']?.[key] || key;
   };
 
-  const currency = lang === 'da' ? 'kr' : lang === 'en' ? '€' : '€';
+  const currency = lang === 'da' ? 'kr' : '€';
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t, currency }}>
