@@ -2,13 +2,21 @@
 
 import React, { useState } from 'react';
 import { FOREVER_ITEMS, WowItem } from '@/data/items';
-import { Search, CheckCircle2, XCircle, TrendingUp, Sparkles, AlertCircle } from 'lucide-react';
+import { Search, CheckCircle2, XCircle, TrendingUp, Sparkles, AlertCircle, Download } from 'lucide-react';
 import { useLanguage } from '@/utils/i18n';
 
 export default function KeepOrToss() {
   const { lang, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Alle');
+
+  const downloadText = {
+    en: 'Download In-Game Addon (.zip)',
+    de: 'In-Game Addon Herunterladen (.zip)',
+    fr: 'Télécharger l\'Addon en Jeu (.zip)',
+    es: 'Descargar Addon para el Juego (.zip)',
+    da: 'Hent In-Game Addon (.zip)',
+  }[lang] || 'Download In-Game Addon (.zip)';
 
   const categories = [
     { key: 'Alle', label: t('cat_all') },
@@ -45,6 +53,15 @@ export default function KeepOrToss() {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('kt_title')}</h2>
           <p className="text-neutral-400 text-sm mt-1">{t('kt_desc')}</p>
         </div>
+
+        <a
+          href="/addons/KeepOrToss-v1.0.0.zip"
+          download="KeepOrToss-v1.0.0.zip"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20 shrink-0 self-start sm:self-auto cursor-pointer"
+        >
+          <Download className="w-4 h-4" />
+          <span>{downloadText}</span>
+        </a>
       </div>
 
       {/* Search Input */}

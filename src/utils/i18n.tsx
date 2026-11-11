@@ -111,6 +111,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
 
     // Footer
     footer_brand: 'Part of Guud Games & Bruce Ventures',
+    footer_support: 'Support & Inquiries (info@guud.games)',
 
     // Social Modal
     modal_badge: 'Viral Social Rewards',
@@ -220,6 +221,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
 
     // Footer
     footer_brand: 'Ein Teil von Guud Games & Bruce Ventures',
+    footer_support: 'Support & Kontakt (info@guud.games)',
 
     // Social Modal
     modal_badge: 'Virale Social Rewards',
@@ -329,6 +331,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
 
     // Footer
     footer_brand: 'Une division de Guud Games & Bruce Ventures',
+    footer_support: 'Support & Contact (info@guud.games)',
 
     // Social Modal
     modal_badge: 'Récompenses Virales',
@@ -438,6 +441,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
 
     // Footer
     footer_brand: 'Parte de Guud Games y Bruce Ventures',
+    footer_support: 'Soporte y Contacto (info@guud.games)',
 
     // Social Modal
     modal_badge: 'Recompensas Sociales Virales',
@@ -547,6 +551,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
 
     // Footer
     footer_brand: 'En del af Guud Games & Bruce Ventures',
+    footer_support: 'Support & Kontakt (info@guud.games)',
 
     // Social Modal
     modal_badge: 'Viral Social Rewards',

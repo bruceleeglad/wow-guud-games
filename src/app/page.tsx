@@ -296,8 +296,8 @@ function HomeContent() {
             <a href="https://fishing.guud.pro" className="hover:text-amber-400 transition-colors">
               fishing.guud.pro
             </a>
-            <a href="mailto:kontakt@guud.games" className="hover:text-amber-400 transition-colors">
-              Support & Kontakt
+            <a href="mailto:info@guud.games" className="hover:text-amber-400 transition-colors">
+              {t('footer_support')}
             </a>
           </div>
         </div>
