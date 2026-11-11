@@ -193,8 +193,8 @@ export default function ArbitrageFeed() {
         </div>
 
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-[11px] text-neutral-500 mr-1 font-semibold uppercase">Kategori:</span>
+        <div className="flex items-center gap-1.5 text-xs overflow-x-auto no-scrollbar py-1 w-full flex-nowrap">
+          <span className="text-[11px] text-neutral-500 mr-1 font-semibold uppercase shrink-0">Kategori:</span>
           {[
             { id: 'all', label: lang === 'da' ? 'Alle' : 'All' },
             { id: 'gear', label: '🥊 BoE Gear' },
@@ -206,7 +206,7 @@ export default function ArbitrageFeed() {
             <button
               key={cat.id}
               onClick={() => setCategoryFilter(cat.id as any)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                 categoryFilter === cat.id
                   ? 'bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold'
                   : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-400 border border-neutral-800'
@@ -215,7 +215,7 @@ export default function ArbitrageFeed() {
               {cat.label}
             </button>
           ))}
-          <span className="ml-auto text-[11px] text-neutral-500 font-mono">
+          <span className="ml-auto text-[11px] text-neutral-500 font-mono shrink-0 hidden sm:inline">
             {filteredDeals.length} {lang === 'da' ? 'live handler fundet' : 'live deals found'}
           </span>
         </div>
@@ -229,13 +229,13 @@ export default function ArbitrageFeed() {
             <span>
               <strong>{lang === 'da' ? 'Gratis Gæste-visning:' : 'Free Guest Mode:'}</strong>{' '}
               {lang === 'da'
-                ? '15 minutters forsinkelse på kurser • Viser 2 gratis deals • 10 høj-margin handler er låst'
-                : '15 min price delay • 2 free deals visible • 10 high-profit deals locked'}
+                ? '15 minutters forsinkelse • 2 gratis deals synlige • 10 høj-margin handler låst'
+                : '15 min delay • 2 free deals visible • 10 high-profit deals locked'}
             </span>
           </div>
           <button
             onClick={() => startTrial('flipradar')}
-            className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-bold text-xs uppercase tracking-wider shrink-0 transition-all shadow-md shadow-amber-500/20 cursor-pointer"
+            className="w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-bold text-xs uppercase tracking-wider shrink-0 transition-all shadow-md shadow-amber-500/20 cursor-pointer text-center"
           >
             {lang === 'da' ? 'Lås Op i 24 Timer (0 kr)' : 'Unlock 24h Free (0 kr)'}
           </button>
@@ -263,7 +263,7 @@ export default function ArbitrageFeed() {
           return (
             <div
               key={deal.id}
-              className={`relative bg-neutral-950/70 border rounded-xl p-4 sm:p-5 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+              className={`relative bg-neutral-950/70 border rounded-2xl p-3.5 sm:p-5 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 ${
                 isLocked
                   ? 'border-neutral-800/60 overflow-hidden'
                   : 'border-neutral-800 hover:border-indigo-500/50'
@@ -271,17 +271,17 @@ export default function ArbitrageFeed() {
             >
               {/* Blur Overlay for Locked Pro Deals */}
               {isLocked && (
-                <div className="absolute inset-0 bg-neutral-950/80 backdrop-blur-md z-10 flex flex-col sm:flex-row items-center justify-between px-6 py-4 gap-3 border border-indigo-500/30 rounded-xl">
-                  <div className="flex items-center gap-3">
+                <div className="absolute inset-0 bg-neutral-950/90 backdrop-blur-md z-10 flex flex-col sm:flex-row items-center justify-between p-4 sm:px-6 sm:py-4 gap-3 border border-indigo-500/30 rounded-2xl">
+                  <div className="flex items-center gap-3 w-full sm:w-auto">
                     <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
                       <Lock className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm text-white flex items-center gap-1.5">
+                      <h4 className="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5 flex-wrap">
                         <span>Høj-Margin Arbitrage (+{deal.estProfitGold.toLocaleString()}g Profit)</span>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">PRO</span>
                       </h4>
-                      <p className="text-xs text-neutral-400">
+                      <p className="text-[11px] sm:text-xs text-neutral-400">
                         {lang === 'da'
                           ? 'Reserveret til FlipRadar Pro & 24t Trial abonnenter.'
                           : 'Exclusive to FlipRadar Pro & 24h Trial members.'}
@@ -291,7 +291,7 @@ export default function ArbitrageFeed() {
 
                   <button
                     onClick={() => startTrial('flipradar')}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20 shrink-0 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20 shrink-0 cursor-pointer text-center"
                   >
                     {lang === 'da' ? 'Lås Op med 24t Trial' : 'Unlock with 24h Trial'}
                   </button>
@@ -299,14 +299,14 @@ export default function ArbitrageFeed() {
               )}
 
               {/* Left: Item info */}
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-2xl shadow-inner shrink-0">
+              <div className="flex items-center gap-3 sm:gap-3.5 w-full lg:w-auto">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-2xl shadow-inner shrink-0">
                   {deal.icon}
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <h3
-                      className={`font-bold text-sm sm:text-base ${
+                      className={`font-bold text-sm sm:text-base truncate ${
                         deal.itemQuality === 'epic'
                           ? 'text-purple-400'
                           : deal.itemQuality === 'rare'
@@ -319,7 +319,7 @@ export default function ArbitrageFeed() {
                     <button
                       onClick={() => handleCopy(deal.id, deal.itemName)}
                       title="Kopiér navn til søgning i WoW"
-                      className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white transition-all cursor-pointer"
+                      className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white transition-all cursor-pointer shrink-0"
                     >
                       {copiedId === deal.id ? (
                         <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -328,19 +328,19 @@ export default function ArbitrageFeed() {
                       )}
                     </button>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 mt-1">
-                    <span className="flex items-center gap-1 font-mono text-[11px]">
-                      <Clock className="w-3 h-3 text-neutral-600" /> {deal.detectedMinutesAgo} min {lang === 'da' ? 'siden' : 'ago'}
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] text-neutral-500 mt-0.5">
+                    <span className="flex items-center gap-1 font-mono">
+                      <Clock className="w-3 h-3 text-neutral-600" /> {deal.detectedMinutesAgo}m {lang === 'da' ? 'siden' : 'ago'}
                     </span>
                     <span>•</span>
-                    <span className="text-[11px]">
+                    <span>
                       {t('fr_volume')}: <strong className="text-neutral-300">{deal.volumeScore}</strong>
                     </span>
                     {deal.warbandReady && (
                       <>
                         <span>•</span>
                         <span className="inline-flex items-center gap-1 text-[10px] text-amber-400 font-semibold bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
-                          🛡️ Warband Bank
+                          🛡️ Warband
                         </span>
                       </>
                     )}
@@ -349,35 +349,35 @@ export default function ArbitrageFeed() {
               </div>
 
               {/* Middle: Route */}
-              <div className="flex items-center gap-3 bg-neutral-900/60 border border-neutral-800/80 px-4 py-2.5 rounded-xl text-xs">
+              <div className="flex items-center justify-between gap-2 bg-neutral-900/60 border border-neutral-800/80 px-3.5 py-2 rounded-xl text-xs w-full lg:w-auto">
                 <div className="text-left">
-                  <span className="text-neutral-500 block text-[10px] uppercase font-semibold">{t('fr_buy_on')}</span>
-                  <span className="font-semibold text-neutral-200">{deal.sourceRealm}</span>
-                  <span className="block font-mono text-amber-400 font-bold">{deal.sourcePriceGold.toLocaleString()}g</span>
+                  <span className="text-neutral-500 block text-[9px] uppercase font-semibold">{t('fr_buy_on')}</span>
+                  <span className="font-semibold text-neutral-200 text-xs truncate max-w-[110px] block">{deal.sourceRealm}</span>
+                  <span className="block font-mono text-amber-400 font-bold text-xs">{deal.sourcePriceGold.toLocaleString()}g</span>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-neutral-600 shrink-0 mx-1" />
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-600 shrink-0 mx-1" />
 
-                <div className="text-left">
-                  <span className="text-neutral-500 block text-[10px] uppercase font-semibold">{t('fr_sell_on')}</span>
-                  <span className="font-semibold text-neutral-200">{deal.targetRealm}</span>
-                  <span className="block font-mono text-emerald-400 font-bold">{deal.targetPriceGold.toLocaleString()}g</span>
+                <div className="text-right sm:text-left">
+                  <span className="text-neutral-500 block text-[9px] uppercase font-semibold">{t('fr_sell_on')}</span>
+                  <span className="font-semibold text-neutral-200 text-xs truncate max-w-[110px] block">{deal.targetRealm}</span>
+                  <span className="block font-mono text-emerald-400 font-bold text-xs">{deal.targetPriceGold.toLocaleString()}g</span>
                 </div>
               </div>
 
               {/* Right: Profit & Action */}
-              <div className="flex items-center justify-between md:justify-end gap-3.5 shrink-0">
-                <div className="text-right">
-                  <span className="text-[11px] text-neutral-500 block">{t('fr_est_profit')}</span>
-                  <span className="text-base sm:text-lg font-black text-emerald-400 font-mono tracking-tight">
+              <div className="flex items-center justify-between lg:justify-end gap-3 w-full lg:w-auto pt-2.5 lg:pt-0 border-t lg:border-t-0 border-neutral-800/60">
+                <div className="text-left lg:text-right">
+                  <span className="text-[10px] text-neutral-500 block">{t('fr_est_profit')}</span>
+                  <span className="text-base sm:text-lg font-black text-emerald-400 font-mono tracking-tight leading-none">
                     +{deal.estProfitGold.toLocaleString()}g
                   </span>
-                  <span className="text-[11px] text-emerald-500/90 font-bold block">
+                  <span className="text-[10px] text-emerald-500/90 font-bold block mt-0.5">
                     +{deal.roiPercent}% ROI
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-1.5 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     onClick={() => handleCopyTsm(deal.id, deal.tsmString)}
                     className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-medium text-xs transition-all flex items-center justify-center gap-1 border border-neutral-700 cursor-pointer"

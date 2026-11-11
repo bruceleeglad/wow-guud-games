@@ -116,12 +116,15 @@ function HeaderAndNav() {
 
           {/* Right Action Bar */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <LanguageSwitcher />
-            <MemberProfile />
+            {/* Desktop Only: Profile & Language (Cleanly placed in mobile drawer on phones) */}
+            <div className="hidden md:flex items-center gap-2 sm:gap-3">
+              <LanguageSwitcher />
+              <MemberProfile />
+            </div>
 
             <Link
               href="/pricing"
-              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20 whitespace-nowrap shrink-0"
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20 whitespace-nowrap shrink-0"
             >
               {t('nav_try_free')}
             </Link>
@@ -143,7 +146,7 @@ function HeaderAndNav() {
 
         {/* Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-neutral-800/80 bg-neutral-950/95 backdrop-blur-xl px-4 py-4 space-y-2 animate-in slide-in-from-top-2 duration-150">
+          <div className="lg:hidden border-t border-neutral-800/80 bg-neutral-950/98 backdrop-blur-2xl px-4 py-4 space-y-2.5 animate-in slide-in-from-top-2 duration-150">
             <Link
               href="/keep-or-toss"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -194,6 +197,24 @@ function HeaderAndNav() {
             >
               <span>{t('nav_pricing')}</span>
             </Link>
+
+            {/* Mobile Language & Member Profile Bar */}
+            <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between gap-2">
+              <LanguageSwitcher />
+              <MemberProfile />
+            </div>
+
+            {/* Social Discount Button */}
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsDiscountModalOpen(true);
+              }}
+              className="w-full mt-2 py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            >
+              <InstagramIcon className="w-3.5 h-3.5" />
+              <span>{t('banner_social')}</span>
+            </button>
           </div>
         )}
       </header>

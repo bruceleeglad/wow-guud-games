@@ -430,7 +430,7 @@ export default function SubpageCtaBox({ variant }: SubpageCtaBoxProps) {
   };
 
   return (
-    <div className={`mt-12 rounded-3xl bg-gradient-to-br from-neutral-900/90 via-neutral-950 to-neutral-950 border ${config.borderClass} p-6 sm:p-10 shadow-2xl relative overflow-hidden transition-all duration-300`}>
+    <div className={`mt-12 rounded-3xl bg-gradient-to-br from-neutral-900/90 via-neutral-950 to-neutral-950 border ${config.borderClass} p-4 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden transition-all duration-300`}>
       {/* Background Ambient Glow */}
       <div className={`absolute -right-20 -top-20 w-80 h-80 rounded-full blur-3xl opacity-15 pointer-events-none ${
         variant === 'raidbrain' ? 'bg-rose-500' : variant === 'keep-or-toss' ? 'bg-amber-500' : 'bg-indigo-500'
@@ -489,7 +489,7 @@ export default function SubpageCtaBox({ variant }: SubpageCtaBoxProps) {
 
         {/* Right Column: High-Converting Purchase / Trial Box */}
         <div className="lg:col-span-5">
-          <div className="bg-neutral-950/90 border border-neutral-800 rounded-2xl p-6 sm:p-7 space-y-6 shadow-xl relative backdrop-blur-xl">
+          <div className="bg-neutral-950/90 border border-neutral-800 rounded-2xl p-4 sm:p-7 space-y-5 sm:space-y-6 shadow-xl relative backdrop-blur-xl">
             {/* Header / Price Callout */}
             <div className="space-y-1">
               <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
