@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import InstagramDiscountModal from '@/components/InstagramDiscountModal';
 import InstagramIcon from '@/components/InstagramIcon';
-import LanguageSwitcher from '@/components/LanguageSwitcher';
+import LanguageSwitcher, { LANGUAGES } from '@/components/LanguageSwitcher';
 import MemberProfile from '@/components/MemberProfile';
 import { LanguageProvider, useLanguage } from '@/utils/i18n';
 import { AuthProvider } from '@/utils/useAuth';
@@ -23,7 +23,7 @@ import {
 
 function HeaderAndNav() {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { t, lang, setLang } = useLanguage();
   const [isDiscountModalOpen, setIsDiscountModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -198,10 +198,39 @@ function HeaderAndNav() {
               <span>{t('nav_pricing')}</span>
             </Link>
 
-            {/* Mobile Language & Member Profile Bar */}
-            <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between gap-2">
-              <LanguageSwitcher />
-              <MemberProfile />
+            {/* Mobile Language Selector: 1-Tap Pills (Zero clipping, zero dropdown bugs) */}
+            <div className="pt-3 border-t border-neutral-800/80 space-y-2">
+              <div className="flex items-center justify-between text-xs text-neutral-400">
+                <span className="font-semibold uppercase tracking-wider text-[10px]">
+                  {lang === 'da' ? 'Vælg sprog' : 'Language'}
+                </span>
+                <span className="text-amber-400 font-bold text-xs">
+                  {LANGUAGES.find((l) => l.code === lang)?.full}
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-1.5">
+                {LANGUAGES.map((l) => (
+                  <button
+                    key={l.code}
+                    onClick={() => setLang(l.code)}
+                    className={`py-2 px-1 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
+                      lang === l.code
+                        ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 font-black'
+                        : 'bg-neutral-900 border border-neutral-800 text-neutral-300 hover:bg-neutral-800'
+                    }`}
+                  >
+                    <span className="text-base leading-none">{l.flag}</span>
+                    <span className="text-[10px] uppercase font-mono">{l.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Member Profile / Discord in Mobile Menu */}
+            <div className="pt-2 flex items-center justify-center w-full">
+              <div className="w-full flex justify-center [&>div]:w-full [&>a]:w-full [&>a]:justify-center [&>button]:w-full [&>button]:justify-center">
+                <MemberProfile />
+              </div>
             </div>
 
             {/* Social Discount Button */}

@@ -4,20 +4,20 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useLanguage, type Language } from '@/utils/i18n';
 import { ChevronDown, Check } from 'lucide-react';
 
-export default function LanguageSwitcher() {
+export const LANGUAGES: { code: Language; label: string; full: string; flag: string }[] = [
+  { code: 'en', label: 'EN', full: 'English', flag: '🇬🇧' },
+  { code: 'de', label: 'DE', full: 'Deutsch', flag: '🇩🇪' },
+  { code: 'fr', label: 'FR', full: 'Français', flag: '🇫🇷' },
+  { code: 'es', label: 'ES', full: 'Español', flag: '🇪🇸' },
+  { code: 'da', label: 'DA', full: 'Dansk', flag: '🇩🇰' },
+];
+
+export default function LanguageSwitcher({ align = 'right' }: { align?: 'left' | 'right' }) {
   const { lang, setLang } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const languages: { code: Language; label: string; full: string; flag: string }[] = [
-    { code: 'en', label: 'EN', full: 'English', flag: '🇬🇧' },
-    { code: 'de', label: 'DE', full: 'Deutsch', flag: '🇩🇪' },
-    { code: 'fr', label: 'FR', full: 'Français', flag: '🇫🇷' },
-    { code: 'es', label: 'ES', full: 'Español', flag: '🇪🇸' },
-    { code: 'da', label: 'DA', full: 'Dansk', flag: '🇩🇰' },
-  ];
-
-  const current = languages.find((l) => l.code === lang) || languages[0];
+  const current = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -48,12 +48,12 @@ export default function LanguageSwitcher() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-neutral-900 border border-neutral-800 shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-xl">
+        <div className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} mt-2 w-44 rounded-2xl bg-neutral-900 border border-neutral-800 shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-xl`}>
           <div className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 px-2.5 py-1.5">
             Select Language
           </div>
           <div className="space-y-0.5">
-            {languages.map((l) => {
+            {LANGUAGES.map((l) => {
               const isSelected = lang === l.code;
               return (
                 <button
