@@ -17,113 +17,185 @@ import {
   Sparkles,
   ShieldCheck,
   ExternalLink,
+  Menu,
+  X,
 } from 'lucide-react';
 
 function HeaderAndNav() {
   const pathname = usePathname();
   const { t } = useLanguage();
   const [isDiscountModalOpen, setIsDiscountModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <>
       {/* Top Banner */}
       <div className="bg-gradient-to-r from-amber-500/20 via-rose-500/10 to-amber-500/20 border-b border-amber-500/30 text-amber-300 text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-3">
-        <span className="inline-flex items-center gap-1 font-bold">
-          <Flame className="w-3.5 h-3.5 text-amber-400" />
+        <span className="inline-flex items-center gap-1 font-bold shrink-0">
+          <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0" />
           <span>{t('banner_live')}</span>
         </span>
         <span className="hidden sm:inline">•</span>
-        <span className="hidden sm:inline">{t('banner_desc')}</span>
+        <span className="hidden sm:inline truncate">{t('banner_desc')}</span>
         <button
           onClick={() => setIsDiscountModalOpen(true)}
-          className="ml-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition-colors cursor-pointer"
+          className="ml-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
-          <InstagramIcon className="w-3 h-3" />
+          <InstagramIcon className="w-3 h-3 shrink-0" />
           <span>{t('banner_social')}</span>
         </button>
       </div>
 
       {/* Navigation Header */}
-      <header className="sticky top-0 z-40 backdrop-blur-xl bg-neutral-950/80 border-b border-neutral-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-40 backdrop-blur-xl bg-neutral-950/90 border-b border-neutral-800/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-yellow-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-neutral-950 font-black text-lg group-hover:scale-105 transition-transform">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-yellow-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-neutral-950 font-black text-lg group-hover:scale-105 transition-transform shrink-0">
               W
             </div>
-            <div>
-              <span className="font-extrabold text-lg tracking-tight text-white">
+            <div className="shrink-0 flex items-center gap-2">
+              <span className="font-extrabold text-lg tracking-tight text-white whitespace-nowrap">
                 wow.<span className="text-amber-400">guud.games</span>
               </span>
-              <span className="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-bold rounded-full bg-neutral-800 text-neutral-400 border border-neutral-700">
+              <span className="hidden xl:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800 whitespace-nowrap">
                 Forever & Retail
               </span>
             </div>
           </Link>
 
-          {/* Nav Routes */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+          {/* Desktop Nav Routes */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium shrink-0">
             <Link
               href="/keep-or-toss"
-              className={`hover:text-amber-400 transition-colors flex items-center gap-1.5 ${
-                pathname === '/keep-or-toss' ? 'text-amber-400 font-bold' : ''
+              className={`px-3 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5 transition-all text-sm shrink-0 ${
+                pathname === '/keep-or-toss'
+                  ? 'bg-neutral-900 border border-neutral-800 text-amber-400 font-bold shadow-sm'
+                  : 'text-neutral-400 hover:text-amber-400 hover:bg-neutral-900/60'
               }`}
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5 shrink-0" />
+              <span className="whitespace-nowrap">{t('nav_keeptoss')}</span>
+            </Link>
+
+            <Link
+              href="/flipradar"
+              className={`px-3 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5 transition-all text-sm shrink-0 ${
+                pathname === '/flipradar'
+                  ? 'bg-neutral-900 border border-neutral-800 text-indigo-400 font-bold shadow-sm'
+                  : 'text-neutral-400 hover:text-indigo-400 hover:bg-neutral-900/60'
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5 shrink-0" />
+              <span className="whitespace-nowrap">{t('nav_flipradar')}</span>
+            </Link>
+
+            <Link
+              href="/raidbrain"
+              className={`px-3 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5 transition-all text-sm shrink-0 ${
+                pathname === '/raidbrain'
+                  ? 'bg-neutral-900 border border-neutral-800 text-rose-400 font-bold shadow-sm'
+                  : 'text-neutral-400 hover:text-rose-400 hover:bg-neutral-900/60'
+              }`}
+            >
+              <Bot className="w-3.5 h-3.5 shrink-0" />
+              <span className="whitespace-nowrap">{t('nav_raidbrain')}</span>
+            </Link>
+
+            <Link
+              href="/pricing"
+              className={`px-3 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center transition-all text-sm shrink-0 ${
+                pathname === '/pricing'
+                  ? 'bg-neutral-900 border border-neutral-800 text-white font-bold shadow-sm'
+                  : 'text-neutral-400 hover:text-white hover:bg-neutral-900/60'
+              }`}
+            >
+              <span className="whitespace-nowrap">{t('nav_pricing')}</span>
+            </Link>
+          </nav>
+
+          {/* Right Action Bar */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <LanguageSwitcher />
+            <MemberProfile />
+
+            <Link
+              href="/pricing"
+              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20 whitespace-nowrap shrink-0"
+            >
+              {t('nav_try_free')}
+            </Link>
+
+            {/* Mobile Hamburger Button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="lg:hidden p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer shrink-0"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-5 h-5 text-amber-400" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        {isMobileMenuOpen && (
+          <div className="lg:hidden border-t border-neutral-800/80 bg-neutral-950/95 backdrop-blur-xl px-4 py-4 space-y-2 animate-in slide-in-from-top-2 duration-150">
+            <Link
+              href="/keep-or-toss"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                pathname === '/keep-or-toss'
+                  ? 'bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold'
+                  : 'text-neutral-300 hover:bg-neutral-900'
+              }`}
+            >
+              <Search className="w-4 h-4 text-amber-400" />
               <span>{t('nav_keeptoss')}</span>
             </Link>
 
             <Link
               href="/flipradar"
-              className={`hover:text-indigo-400 transition-colors flex items-center gap-1.5 ${
-                pathname === '/flipradar' ? 'text-indigo-400 font-bold' : ''
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                pathname === '/flipradar'
+                  ? 'bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 font-bold'
+                  : 'text-neutral-300 hover:bg-neutral-900'
               }`}
             >
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-4 h-4 text-indigo-400" />
               <span>{t('nav_flipradar')}</span>
             </Link>
 
             <Link
               href="/raidbrain"
-              className={`hover:text-rose-400 transition-colors flex items-center gap-1.5 ${
-                pathname === '/raidbrain' ? 'text-rose-400 font-bold' : ''
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                pathname === '/raidbrain'
+                  ? 'bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold'
+                  : 'text-neutral-300 hover:bg-neutral-900'
               }`}
             >
-              <Bot className="w-3.5 h-3.5" />
+              <Bot className="w-4 h-4 text-rose-400" />
               <span>{t('nav_raidbrain')}</span>
             </Link>
 
             <Link
               href="/pricing"
-              className={`hover:text-white transition-colors ${
-                pathname === '/pricing' ? 'text-white font-bold' : ''
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                pathname === '/pricing'
+                  ? 'bg-white/10 border border-white/20 text-white font-bold'
+                  : 'text-neutral-300 hover:bg-neutral-900'
               }`}
             >
-              {t('nav_pricing')}
-            </Link>
-          </nav>
-
-          {/* Right Action Bar */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <LanguageSwitcher />
-            <MemberProfile />
-
-            <button
-              onClick={() => setIsDiscountModalOpen(true)}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-bold text-xs transition-colors cursor-pointer"
-            >
-              <InstagramIcon className="w-3.5 h-3.5" />
-              <span>{t('nav_social_btn')}</span>
-            </button>
-
-            <Link
-              href="/pricing"
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/20"
-            >
-              {t('nav_try_free')}
+              <span>{t('nav_pricing')}</span>
             </Link>
           </div>
-        </div>
+        )}
       </header>
 
       {/* Instagram Discount Modal */}
