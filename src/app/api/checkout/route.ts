@@ -70,6 +70,9 @@ export async function POST(req: NextRequest) {
             discountCode: isDiscounted ? String(discountCode) : '',
             service: 'wow.guud.games',
           },
+          branding_settings: {
+            display_name: 'WoW: Guud Games',
+          },
           invoice_creation: { enabled: true },
         });
 
@@ -88,6 +91,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         orderId,
         source: 'wow',
+        displayName: 'WoW: Guud Games',
         customerName: 'WoW Guud Games Abonnent',
         email: 'abonnent@wow.guud.games',
         orderDescription: `WoW Guud Games - ${planDisplayName}`,
