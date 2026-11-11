@@ -65,6 +65,15 @@ export default function ArbitrageFeed() {
   };
 
   const handleCopyTsm = (id: string, tsmString: string) => {
+    if (!isProUser) {
+      alert(
+        lang === 'da'
+          ? 'TradeSkillMaster (TSM) og Auctionator import-strenge er en Pro-funktion. Start din 24-timers gratis prøveperiode med Discord for at låse op med det samme!'
+          : 'TradeSkillMaster (TSM) import strings require FlipRadar Pro. Start your 24-hour free trial with Discord to unlock instantly!'
+      );
+      startTrial('flipradar');
+      return;
+    }
     navigator.clipboard.writeText(tsmString);
     setCopiedTsmId(id);
     setTimeout(() => setCopiedTsmId(null), 2000);
@@ -212,11 +221,44 @@ export default function ArbitrageFeed() {
         </div>
       </div>
 
+      {/* Free vs Pro Access Status Banner */}
+      {!isProUser ? (
+        <div className="p-3.5 mb-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2.5 text-amber-300">
+            <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>
+              <strong>{lang === 'da' ? 'Gratis Gæste-visning:' : 'Free Guest Mode:'}</strong>{' '}
+              {lang === 'da'
+                ? '15 minutters forsinkelse på kurser • Viser 2 gratis deals • 10 høj-margin handler er låst'
+                : '15 min price delay • 2 free deals visible • 10 high-profit deals locked'}
+            </span>
+          </div>
+          <button
+            onClick={() => startTrial('flipradar')}
+            className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-neutral-950 font-bold text-xs uppercase tracking-wider shrink-0 transition-all shadow-md shadow-amber-500/20 cursor-pointer"
+          >
+            {lang === 'da' ? 'Lås Op i 24 Timer (0 kr)' : 'Unlock 24h Free (0 kr)'}
+          </button>
+        </div>
+      ) : (
+        <div className="p-3 mb-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3 text-xs text-emerald-300">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>
+              <strong>{lang === 'da' ? 'FlipRadar Pro Aktiv:' : 'FlipRadar Pro Active:'}</strong>{' '}
+              {lang === 'da'
+                ? '0 sekunders realtime live stream • Alle regioner (EU & US) samt 1-klik TSM import er låst op!'
+                : '0-second realtime live stream • All regions (EU & US) and 1-click TSM import unlocked!'}
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* Deals List */}
       <div className="space-y-3.5">
         {filteredDeals.map((deal, idx) => {
-          // If not Pro, blur high profit deals (>50,000g) as a teaser
-          const isLocked = !isProUser && deal.estProfitGold > 35000 && idx > 1;
+          // If not Pro, only allow 2 small deals; lock all deals with >20,000g profit or idx >= 2
+          const isLocked = !isProUser && (idx >= 2 || deal.estProfitGold > 20000);
 
           return (
             <div

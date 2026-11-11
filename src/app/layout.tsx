@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import SiteShell from '@/components/SiteShell';
 
 export const metadata: Metadata = {
   title: 'WoW Guud Games | FlipRadar & RaidBrain AI – WoW: Forever & Retail',
@@ -14,6 +15,15 @@ export const metadata: Metadata = {
     'Keep or Toss WoW',
     'Warcraft Logs AI bot',
   ],
+  metadataBase: new URL('https://wow.guud.games'),
+  openGraph: {
+    title: 'WoW Guud Games | FlipRadar & RaidBrain AI',
+    description: 'Tjen mere guld og undgå dumme wipes i WoW: Forever og The War Within.',
+    url: 'https://wow.guud.games',
+    siteName: 'WoW Guud Games',
+    locale: 'da_DK',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
@@ -24,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="da" className="dark scroll-smooth">
       <body className="bg-neutral-950 text-neutral-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-black">
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
