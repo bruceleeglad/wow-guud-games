@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import InstagramIcon from './InstagramIcon';
+import { useLanguage } from '@/utils/i18n';
 import { Check, Sparkles, Zap, Shield, Crown, Tag } from 'lucide-react';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 export default function Pricing({ onOpenDiscountModal }: Props) {
   const [activeCode, setActiveCode] = useState<string | null>(null);
   const [loadingPlanId, setLoadingPlanId] = useState<string | null>(null);
+  const { lang, t, currency } = useLanguage();
 
   useEffect(() => {
     const code = localStorage.getItem('wow_ig_discount_code');
@@ -44,64 +46,96 @@ export default function Pricing({ onOpenDiscountModal }: Props) {
     }
   };
 
+  const isDk = lang === 'da';
+
   const plans = [
     {
       id: 'flipradar',
       name: 'FlipRadar Pro',
-      badge: 'Gold Masters',
-      originalPrice: '39 kr',
-      discountedPrice: '29 kr',
-      period: '/ mdr',
+      badge: isDk ? 'Gold Masters' : 'Gold Masters',
+      originalPrice: isDk ? '39 kr' : '€4.99',
+      discountedPrice: isDk ? '29 kr' : '€3.74',
+      period: isDk ? '/ mdr' : '/ mo',
       usd: '$4.99/mo',
-      desc: 'For guldmagere og auction house snipers på WoW: Forever og Retail.',
-      features: [
-        'Live Cross-Realm Arbitrage Scanner (EU & US)',
-        'Warband-bank snipe alerts i realtid',
-        'Ubegrænset Keep or Toss™ opslag',
-        'Historisk pris- og efterspørgselsgraf',
-        'Eksport til TSM / Auctionator importstrenge',
-      ],
-      cta: 'Start 7 dages prøveperiode',
+      desc: isDk
+        ? 'For guldmagere og auction house snipers på WoW: Forever og Retail.'
+        : 'For goldmakers and auction house snipers on WoW: Forever and Retail.',
+      features: isDk
+        ? [
+            'Live Cross-Realm Arbitrage Scanner (EU & US)',
+            'Warband-bank snipe alerts i realtid',
+            'Ubegrænset Keep or Toss™ opslag',
+            'Historisk pris- og efterspørgselsgraf',
+            'Eksport til TSM / Auctionator importstrenge',
+          ]
+        : [
+            'Live Cross-Realm Arbitrage Scanner (EU & US)',
+            'Real-time Warband Bank snipe alerts',
+            'Unlimited Keep or Toss™ item lookups',
+            'Historical price & volume charts',
+            'Export to TSM / Auctionator import strings',
+          ],
+      cta: isDk ? 'Start 7 dages prøveperiode' : 'Start 7-Day Free Trial',
       popular: false,
       color: 'indigo',
     },
     {
       id: 'bundle',
       name: 'Champion All-Access',
-      badge: 'Mest Populære',
-      originalPrice: '69 kr',
-      discountedPrice: '51 kr',
-      period: '/ mdr',
+      badge: isDk ? 'Mest Populære' : 'Most Popular',
+      originalPrice: isDk ? '69 kr' : '€8.99',
+      discountedPrice: isDk ? '51 kr' : '€6.74',
+      period: isDk ? '/ mdr' : '/ mo',
       usd: '$9.99/mo',
-      desc: 'Komplet pakke: Både guld-arbitrage og AI Raid Leader i ét abonnement.',
-      features: [
-        'Alt i FlipRadar Pro (Ubegrænset guldscanner)',
-        'Alt i RaidBrain Guild (Op til 3 Discord servere)',
-        'AI Wipe Debrief på under 15 sekunder',
-        'Prioriteret Cloud Compute kø ved raid-reset (onsdag)',
-        'Eksklusiv Discord VIP rolle & tidlig adgang til nye værktøjer',
-      ],
-      cta: 'Få Champion Adgang Nu',
+      desc: isDk
+        ? 'Komplet pakke: Både guld-arbitrage og AI Raid Leader i ét abonnement.'
+        : 'Complete bundle: Both gold arbitrage and AI Raid Leader in one subscription.',
+      features: isDk
+        ? [
+            'Alt i FlipRadar Pro (Ubegrænset guldscanner)',
+            'Alt i RaidBrain Guild (Op til 3 Discord servere)',
+            'AI Wipe Debrief på under 15 sekunder',
+            'Prioriteret Cloud Compute kø ved raid-reset (onsdag)',
+            'Eksklusiv Discord VIP rolle & tidlig adgang til nye værktøjer',
+          ]
+        : [
+            'Everything in FlipRadar Pro (Unlimited gold scanner)',
+            'Everything in RaidBrain Guild (Up to 3 Discord servers)',
+            'AI Wipe Debrief in under 15 seconds',
+            'Priority Cloud Compute queue on raid reset days',
+            'Exclusive Discord VIP role & early feature access',
+          ],
+      cta: isDk ? 'Få Champion Adgang Nu' : 'Get Champion All-Access',
       popular: true,
       color: 'amber',
     },
     {
       id: 'raidbrain',
       name: 'RaidBrain Guild',
-      badge: 'Raid Leaders',
-      originalPrice: '55 kr',
-      discountedPrice: '41 kr',
-      period: '/ mdr',
+      badge: isDk ? 'Raid Leaders' : 'Raid Leaders',
+      originalPrice: isDk ? '55 kr' : '€6.99',
+      discountedPrice: isDk ? '41 kr' : '€5.24',
+      period: isDk ? '/ mdr' : '/ mo',
       usd: '$7.99/mo',
-      desc: 'For guild leaders og raid officers, der vil stoppe meningsløse wipes.',
-      features: [
-        'Officiel Discord Bot til jeres guild-server',
-        'Automatisk Warcraft Logs analyse efter wipes',
-        'Top 3 wipe-årsager serveret på under 15 sekunder',
-        'Consumable & Enchants audit for hele raid rosteren',
-        'Håndterer op til 40-mands raids (Classic & Forever)',
-      ],
-      cta: 'Tilføj til Discord Server',
+      desc: isDk
+        ? 'For guild leaders og raid officers, der vil stoppe meningsløse wipes.'
+        : 'For guild leaders and raid officers who want to eliminate stupid wipes.',
+      features: isDk
+        ? [
+            'Officiel Discord Bot til jeres guild-server',
+            'Automatisk Warcraft Logs analyse efter wipes',
+            'Top 3 wipe-årsager serveret på under 15 sekunder',
+            'Consumable & Enchants audit for hele raid rosteren',
+            'Håndterer op til 40-mands raids (Classic & Forever)',
+          ]
+        : [
+            'Official Discord Bot for your guild server',
+            'Automatic Warcraft Logs analysis after wipes',
+            'Top 3 wipe root-causes delivered in under 15 seconds',
+            'Consumable & Enchants audit for the full raid roster',
+            'Handles up to 40-man raids (Classic & Forever)',
+          ],
+      cta: isDk ? 'Tilføj til Discord Server' : 'Add to Discord Server',
       popular: false,
       color: 'rose',
     },

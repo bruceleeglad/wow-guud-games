@@ -3,16 +3,33 @@
 import React, { useState } from 'react';
 import { FOREVER_ITEMS, WowItem } from '@/data/items';
 import { Search, CheckCircle2, XCircle, TrendingUp, Sparkles, AlertCircle } from 'lucide-react';
+import { useLanguage } from '@/utils/i18n';
 
 export default function KeepOrToss() {
+  const { lang, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Alle');
 
-  const categories = ['Alle', 'Crafting', 'Quest Item', 'Consumable', 'Gear'];
+  const categories = [
+    { key: 'Alle', label: t('cat_all') },
+    { key: 'Crafting', label: t('cat_crafting') },
+    { key: 'Quest Item', label: t('cat_quest') },
+    { key: 'Consumable', label: t('cat_consumable') },
+    { key: 'Gear', label: t('cat_gear') },
+  ];
 
-  const filteredItems = FOREVER_ITEMS.filter(item => {
-    const matchesQuery = item.name.toLowerCase().includes(query.toLowerCase()) ||
-                         item.reason.toLowerCase().includes(query.toLowerCase());
+  const filteredItems = FOREVER_ITEMS.filter((item) => {
+    const q = query.toLowerCase();
+    const matchesQuery =
+      item.name.toLowerCase().includes(q) ||
+      (item.name_de && item.name_de.toLowerCase().includes(q)) ||
+      (item.name_fr && item.name_fr.toLowerCase().includes(q)) ||
+      (item.name_es && item.name_es.toLowerCase().includes(q)) ||
+      item.reason.toLowerCase().includes(q) ||
+      (item.reason_de && item.reason_de.toLowerCase().includes(q)) ||
+      (item.reason_fr && item.reason_fr.toLowerCase().includes(q)) ||
+      (item.reason_es && item.reason_es.toLowerCase().includes(q));
+
     const matchesCategory = selectedCategory === 'Alle' || item.category === selectedCategory;
     return matchesQuery && matchesCategory;
   });
@@ -23,12 +40,10 @@ export default function KeepOrToss() {
         <div>
           <div className="flex items-center gap-2 text-amber-400 font-semibold text-sm uppercase tracking-wider mb-1">
             <Sparkles className="w-4 h-4" />
-            <span>WoW: Forever & Classic Item Database</span>
+            <span>{t('kt_subtitle')}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Keep or Toss™ Scanner</h2>
-          <p className="text-neutral-400 text-sm mt-1">
-            Undgå at sælge værdifulde quest- og crafting-items til 20 kobber. Tast et item for øjeblikkeligt svar.
-          </p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('kt_title')}</h2>
+          <p className="text-neutral-400 text-sm mt-1">{t('kt_desc')}</p>
         </div>
       </div>
 
@@ -39,101 +54,133 @@ export default function KeepOrToss() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Søg f.eks. 'Larval Acid', 'Felcloth', 'Boar Tusk', 'Jordan'..."
+          placeholder={t('kt_search_ph')}
           className="w-full bg-neutral-950/80 border border-neutral-700/80 rounded-xl pl-12 pr-4 py-3.5 text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500/50 transition-all text-base"
         />
       </div>
 
       {/* Filter Tabs */}
       <div className="flex flex-wrap gap-2 mb-6">
-        {categories.map(cat => (
+        {categories.map((cat) => (
           <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
+            key={cat.key}
+            onClick={() => setSelectedCategory(cat.key)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              selectedCategory === cat
+              selectedCategory === cat.key
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                 : 'bg-neutral-800/60 text-neutral-400 hover:text-white border border-transparent'
             }`}
           >
-            {cat}
+            {cat.label}
           </button>
         ))}
       </div>
 
       {/* Results Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filteredItems.map(item => (
-          <div
-            key={item.id}
-            className="bg-neutral-950/60 border border-neutral-800 hover:border-neutral-700 rounded-xl p-4 transition-all flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-xl shadow-inner">
-                    {item.icon}
+        {filteredItems.map((item) => {
+          const displayName =
+            lang === 'de' && item.name_de
+              ? item.name_de
+              : lang === 'fr' && item.name_fr
+              ? item.name_fr
+              : lang === 'es' && item.name_es
+              ? item.name_es
+              : item.name;
+
+          const displayReason =
+            lang === 'de' && item.reason_de
+              ? item.reason_de
+              : lang === 'fr' && item.reason_fr
+              ? item.reason_fr
+              : lang === 'es' && item.reason_es
+              ? item.reason_es
+              : item.reason;
+
+          return (
+            <div
+              key={item.id}
+              className="bg-neutral-950/60 border border-neutral-800 hover:border-neutral-700 rounded-xl p-4 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-xl shadow-inner">
+                      {item.icon}
+                    </div>
+                    <div>
+                      <h3
+                        className={`font-bold text-base leading-tight ${
+                          item.quality === 'epic'
+                            ? 'text-purple-400'
+                            : item.quality === 'rare'
+                            ? 'text-blue-400'
+                            : item.quality === 'uncommon'
+                            ? 'text-green-400'
+                            : item.quality === 'poor'
+                            ? 'text-neutral-500'
+                            : 'text-neutral-200'
+                        }`}
+                      >
+                        {displayName}
+                      </h3>
+                      {displayName !== item.name && (
+                        <span className="text-[11px] text-neutral-500 font-mono block">
+                          EN: {item.name}
+                        </span>
+                      )}
+                      <span className="text-xs text-neutral-500">{item.category}</span>
+                    </div>
                   </div>
+
+                  {/* Verdict Badge */}
                   <div>
-                    <h3 className={`font-bold text-base leading-tight ${
-                      item.quality === 'epic' ? 'text-purple-400' :
-                      item.quality === 'rare' ? 'text-blue-400' :
-                      item.quality === 'uncommon' ? 'text-green-400' :
-                      item.quality === 'poor' ? 'text-neutral-500' : 'text-neutral-200'
-                    }`}>
-                      {item.name}
-                    </h3>
-                    <span className="text-xs text-neutral-500">{item.category}</span>
+                    {item.verdict === 'KEEP' && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs tracking-wide">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> KEEP
+                      </span>
+                    )}
+                    {item.verdict === 'AUCTION' && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-xs tracking-wide">
+                        <TrendingUp className="w-3.5 h-3.5" /> AH FLIP
+                      </span>
+                    )}
+                    {item.verdict === 'TOSS' && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold text-xs tracking-wide">
+                        <XCircle className="w-3.5 h-3.5" /> VENDOR
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                {/* Verdict Badge */}
-                <div>
-                  {item.verdict === 'KEEP' && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs tracking-wide">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> KEEP
+                <p className="text-sm text-neutral-300 mt-2 leading-relaxed">{displayReason}</p>
+
+                {item.foreverNote && (
+                  <div className="mt-3 p-2.5 rounded-lg bg-amber-950/20 border border-amber-500/20 text-xs text-amber-200/90 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Forever:</strong> {item.foreverNote}
                     </span>
-                  )}
-                  {item.verdict === 'AUCTION' && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-xs tracking-wide">
-                      <TrendingUp className="w-3.5 h-3.5" /> AH FLIP
-                    </span>
-                  )}
-                  {item.verdict === 'TOSS' && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold text-xs tracking-wide">
-                      <XCircle className="w-3.5 h-3.5" /> VENDOR
-                    </span>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
 
-              <p className="text-sm text-neutral-300 mt-2 leading-relaxed">
-                {item.reason}
-              </p>
-
-              {item.foreverNote && (
-                <div className="mt-3 p-2.5 rounded-lg bg-amber-950/20 border border-amber-500/20 text-xs text-amber-200/90 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>Forever Værdi:</strong> {item.foreverNote}</span>
-                </div>
-              )}
+              {/* Price Footer */}
+              <div className="flex items-center justify-between border-t border-neutral-800/80 pt-3 mt-4 text-xs">
+                <span className="text-neutral-500">
+                  Vendor: <strong className="text-neutral-300">{item.vendorPrice}</strong>
+                </span>
+                <span className="text-neutral-500">
+                  AH Median: <strong className="text-amber-400 font-mono font-semibold">{item.ahMedianPrice}</strong>
+                </span>
+              </div>
             </div>
-
-            {/* Price Footer */}
-            <div className="flex items-center justify-between border-t border-neutral-800/80 pt-3 mt-4 text-xs">
-              <span className="text-neutral-500">
-                Vendor: <strong className="text-neutral-300">{item.vendorPrice}</strong>
-              </span>
-              <span className="text-neutral-500">
-                AH Gennemsnit: <strong className="text-amber-400 font-mono font-semibold">{item.ahMedianPrice}</strong>
-              </span>
-            </div>
-          </div>
-        ))}
+          );
+        })}
 
         {filteredItems.length === 0 && (
           <div className="col-span-full py-12 text-center text-neutral-500">
-            Ingen items fundet for &quot;{query}&quot;. Tilføj flere via Blizzard API integration.
+            No items found for &quot;{query}&quot;.
           </div>
         )}
       </div>

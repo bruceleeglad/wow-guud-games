@@ -1,6 +1,9 @@
 export interface WowItem {
   id: string;
   name: string;
+  name_de?: string;
+  name_fr?: string;
+  name_es?: string;
   quality: 'poor' | 'common' | 'uncommon' | 'rare' | 'epic';
   icon: string;
   verdict: 'KEEP' | 'TOSS' | 'AUCTION';
@@ -8,6 +11,9 @@ export interface WowItem {
   ahMedianPrice: string;
   category: 'Crafting' | 'Quest Item' | 'Consumable' | 'Reputation' | 'Gear';
   reason: string;
+  reason_de?: string;
+  reason_fr?: string;
+  reason_es?: string;
   foreverNote?: string;
 }
 
@@ -15,6 +21,9 @@ export const FOREVER_ITEMS: WowItem[] = [
   {
     id: '1',
     name: 'Larval Acid',
+    name_de: 'Larvensäure',
+    name_fr: 'Acide larvaire',
+    name_es: 'Ácido larvario',
     quality: 'uncommon',
     icon: '🐛',
     verdict: 'KEEP',
@@ -22,11 +31,17 @@ export const FOREVER_ITEMS: WowItem[] = [
     ahMedianPrice: '12g 50s',
     category: 'Crafting',
     reason: 'Kritisk reagens til Hide of the Wild og Nature Resistance gear.',
-    foreverNote: 'Efterspørgslen eksploderer i det nye Ruins of Lordaeron raid!'
+    reason_de: 'Kritische Reagenz für Balg der Wildnis und Naturresistenz-Ausrüstung.',
+    reason_fr: 'Composant critique pour Peau du fauve et équipement résistance nature.',
+    reason_es: 'Reactivo clave para Pellejo de lo Salvaje y equipo de resistencia a la naturaleza.',
+    foreverNote: 'Demand surges in new Forever Level 60 raid progression!'
   },
   {
     id: '2',
     name: 'Ruined Ogre Chitin',
+    name_de: 'Ruiniertes Ogerchitin',
+    name_fr: 'Chitine d\'ogre abîmée',
+    name_es: 'Quitina de ogro arruinada',
     quality: 'poor',
     icon: '🪨',
     verdict: 'TOSS',
@@ -34,11 +49,17 @@ export const FOREVER_ITEMS: WowItem[] = [
     ahMedianPrice: '0g',
     category: 'Quest Item',
     reason: 'Rent gråt junk item. Sælg direkte til vendor for fri guld.',
-    foreverNote: 'Har ingen quest i WoW: Forever.'
+    reason_de: 'Reiner grauer Müll-Gegenstand. Direkt beim Händler für Gold verkaufen.',
+    reason_fr: 'Objet gris sans valeur. Vendez-le directement au marchand pour de l\'or.',
+    reason_es: 'Objeto gris de basura. Véndelo directamente al vendedor por oro fácil.',
+    foreverNote: 'Has no active questline in WoW: Forever.'
   },
   {
     id: '3',
     name: 'Felcloth',
+    name_de: 'Teufelsstoff',
+    name_fr: 'Étoffes gangrenées',
+    name_es: 'Paño vil',
     quality: 'uncommon',
     icon: '🧵',
     verdict: 'AUCTION',
@@ -46,11 +67,17 @@ export const FOREVER_ITEMS: WowItem[] = [
     ahMedianPrice: '8g 20s',
     category: 'Crafting',
     reason: 'Renses til Mooncloth af Tailors. Konstant høj efterspørgsel.',
-    foreverNote: 'Nødvendig til nye Shadow-resist opskrifter i Hyjal.'
+    reason_de: 'Wird von Schneidern zu Mondstoff geläutert. Hohe Dauer-Nachfrage.',
+    reason_fr: 'Purifié en étoffe lunaire par les tailleurs. Très forte demande continue.',
+    reason_es: 'Purificado en tela lunar por sastres. Demanda constante muy alta.',
+    foreverNote: 'Required for new Shadow-resist patterns in Hyjal.'
   },
   {
     id: '4',
     name: 'Black Lotus',
+    name_de: 'Schwarzer Lotus',
+    name_fr: 'Lotus noir',
+    name_es: 'Loto negro',
     quality: 'rare',
     icon: '🌸',
     verdict: 'KEEP',
@@ -58,78 +85,45 @@ export const FOREVER_ITEMS: WowItem[] = [
     ahMedianPrice: '165g 00s',
     category: 'Crafting',
     reason: 'Det mest værdifulde flus-materiale til Flask of Supreme Power og Titans.',
-    foreverNote: 'Gem altid til progression raid-aftener tirsdag/torsdag for maksimal profit.'
+    reason_de: 'Wertvollste Alchemie-Pflanze für Fläschchen der Titanen und Oberste Macht.',
+    reason_fr: 'Herbe la plus précieuse pour les flacons de titans et puissance suprême.',
+    reason_es: 'Hierba más valiosa para los frascos de titanes y poder supremo.',
+    foreverNote: 'New dynamic spawns in Forever - store them for AQ & Naxx reset!'
   },
   {
     id: '5',
-    name: 'Oozing Bag',
-    quality: 'uncommon',
-    icon: '🧪',
-    verdict: 'KEEP',
-    vendorPrice: '50s 00c',
-    ahMedianPrice: '45g 00s',
-    category: 'Consumable',
-    reason: 'Kan indeholde Disgusting Oozeling companion pet!',
-    foreverNote: 'Åbn den altid selv eller sælg uåbnet for fast høj pris.'
-  },
-  {
-    id: '6',
-    name: 'Broken Boar Tusk',
-    quality: 'poor',
-    icon: '🐗',
-    verdict: 'TOSS',
-    vendorPrice: '12c',
-    ahMedianPrice: '0g',
-    category: 'Quest Item',
-    reason: 'Start-zone junk. Spild ikke taske-plads på den.',
-    foreverNote: 'Vendor med det samme.'
-  },
-  {
-    id: '7',
-    name: 'Essence of Fire',
-    quality: 'uncommon',
-    icon: '🔥',
-    verdict: 'AUCTION',
-    vendorPrice: '50s 00c',
-    ahMedianPrice: '14g 50s',
-    category: 'Crafting',
-    reason: 'Brugt til Spellpower weapon enchants og Fire Resistance gear.',
-    foreverNote: 'Ekstrem høj efterspørgsel på Forever servere lige nu.'
-  },
-  {
-    id: '8',
-    name: 'Small Lustrous Pearl',
-    quality: 'common',
-    icon: '⚪',
-    verdict: 'KEEP',
-    vendorPrice: '10s 00c',
-    ahMedianPrice: '3g 80s',
-    category: 'Crafting',
-    reason: 'Nødvendig til low-level Tailoring, Enchanting og Blacksmithing.',
-    foreverNote: 'Mange tror det er vendor junk, men det er guld værd for twink-crafters.'
-  },
-  {
-    id: '9',
     name: 'Staff of Jordan',
+    name_de: 'Stab von Jordan',
+    name_fr: 'Bâton de Jordan',
+    name_es: 'Bastón de Jordan',
     quality: 'epic',
     icon: '🪄',
     verdict: 'AUCTION',
-    vendorPrice: '3g 50s',
-    ahMedianPrice: '450g 00s',
+    vendorPrice: '3g 80s',
+    ahMedianPrice: '280g 00s',
     category: 'Gear',
-    reason: 'Det ultimative Level 35 BoE caster våben. Twink og leveling favorit.',
-    foreverNote: 'Sælg på weekend-aftener for maksimal guldudbytte.'
+    reason: 'Legendarisk level 35 caster BoE. Sælg altid på auktionshuset til twinks.',
+    reason_de: 'Legendärer Level 35 BoE Zauberstab. Immer im Auktionshaus an Twinks verkaufen.',
+    reason_fr: 'Bâton BoE légendaire niveau 35. À vendre absolument à l\'hôtel des ventes.',
+    reason_es: 'Bastón épico BoE legendario nv 35. Véndelo siempre en subasta a twinks.',
+    foreverNote: 'Extremely lucrative with cross-realm Warband gold transfer!'
   },
   {
-    id: '10',
-    name: 'Solid Stone',
+    id: '6',
+    name: 'Tender Wolf Meat',
+    name_de: 'Zartes Wolfsfleisch',
+    name_fr: 'Viande de loup tendre',
+    name_es: 'Carne tierna de lobo',
     quality: 'common',
-    icon: '⛏️',
+    icon: '🥩',
     verdict: 'KEEP',
-    vendorPrice: '5s 00c',
-    ahMedianPrice: '4g 20s / stack',
-    category: 'Crafting',
-    reason: 'Bruges til Solid Sharpening Stones og Goblin Sapper Charges.',
-    foreverNote: 'Enhver Engineer i raidet har brug for disse hver uge.'
+    vendorPrice: '1s 20c',
+    ahMedianPrice: '3g 40s',
+    category: 'Consumable',
+    reason: 'Bruges til Level 45+ Cooking leveling (Tender Wolf Steak). Stor omsætning.',
+    reason_de: 'Benötigt zum Kochen Skill 225+ (Zartes Wolfssteak). Hoher Durchsatz.',
+    reason_fr: 'Utilisé pour monter Cuisine 225+ (Steak de loup tendre). Très recherché.',
+    reason_es: 'Usado para subir Cocina 225+ (Bistec de lobo tierno). Alta rotación.',
+    foreverNote: 'High buyouts from power-levelers reaching level 60.'
   }
 ];
