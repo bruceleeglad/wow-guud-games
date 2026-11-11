@@ -35,9 +35,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserSession | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Load user from localStorage on mount
+  // Load user from localStorage or URL callback on mount
   useEffect(() => {
     try {
+      // 1. Check if returning from Discord OAuth callback
+      if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        const authSessionParam = params.get('auth_session');
+        if (authSessionParam) {
+          try {
+            const parsedSession = JSON.parse(decodeURIComponent(authSessionParam)) as UserSession;
+            saveUser(parsedSession);
+            window.history.replaceState({}, document.title, window.location.pathname);
+            setIsLoading(false);
+            return;
+          } catch (paramErr) {
+            console.error('Failed to parse auth_session param', paramErr);
+          }
+        }
+      }
+
+      // 2. Check localStorage
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as UserSession;
