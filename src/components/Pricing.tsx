@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import InstagramIcon from './InstagramIcon';
 import { useLanguage, type Language } from '@/utils/i18n';
+import { useAuth } from '@/utils/useAuth';
 import { Check, Sparkles, Zap, Shield, Crown, Tag } from 'lucide-react';
 
 interface Props {
@@ -289,6 +290,7 @@ export default function Pricing({ onOpenDiscountModal }: Props) {
   const [activeCode, setActiveCode] = useState<string | null>(null);
   const [loadingPlanId, setLoadingPlanId] = useState<string | null>(null);
   const { lang, t } = useLanguage();
+  const { startTrial } = useAuth();
 
   useEffect(() => {
     const code = localStorage.getItem('wow_ig_discount_code');
@@ -299,6 +301,13 @@ export default function Pricing({ onOpenDiscountModal }: Props) {
 
   const handleCheckout = async (planId: string) => {
     setLoadingPlanId(planId);
+    if (planId === 'flipradar') {
+      try {
+        await startTrial('flipradar');
+      } catch (e) {
+        console.error(e);
+      }
+    }
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',

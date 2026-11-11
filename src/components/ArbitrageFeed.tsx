@@ -3,11 +3,13 @@
 import React, { useState } from 'react';
 import { SAMPLE_ARBITRAGE_DEALS } from '@/data/arbitrage';
 import { useLanguage } from '@/utils/i18n';
-import { Zap, ArrowRight, Copy, Check, Clock, ShieldCheck } from 'lucide-react';
+import { useAuth } from '@/utils/useAuth';
+import { Zap, ArrowRight, Copy, Check, Clock, ShieldCheck, Sparkles, Key } from 'lucide-react';
 
 export default function ArbitrageFeed() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { t } = useLanguage();
+  const { user } = useAuth();
 
   const handleCopy = (id: string, name: string) => {
     navigator.clipboard.writeText(name);
@@ -118,9 +120,16 @@ export default function ArbitrageFeed() {
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
           <span>Battle.net REST API Live 15m.</span>
         </span>
-        <a href="#pricing" className="text-indigo-400 font-semibold hover:underline cursor-pointer">
-          Upgrade to Pro for real-time webhooks ➔
-        </a>
+        {user?.status === 'trial' || user?.status === 'active' ? (
+          <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>FlipRadar Pro Live Feed & Warband Arbitrage Aktiv</span>
+          </span>
+        ) : (
+          <a href="#pricing" className="text-indigo-400 font-semibold hover:underline cursor-pointer">
+            Upgrade to Pro for real-time webhooks ➔
+          </a>
+        )}
       </div>
     </div>
   );

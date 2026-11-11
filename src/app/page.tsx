@@ -8,7 +8,9 @@ import Pricing from '@/components/Pricing';
 import InstagramDiscountModal from '@/components/InstagramDiscountModal';
 import InstagramIcon from '@/components/InstagramIcon';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import MemberProfile from '@/components/MemberProfile';
 import { LanguageProvider, useLanguage } from '@/utils/i18n';
+import { AuthProvider } from '@/utils/useAuth';
 import {
   Sparkles,
   Zap,
@@ -97,9 +99,12 @@ function HomeContent() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             {/* European Language Switcher */}
             <LanguageSwitcher />
+
+            {/* Member Profile / Discord Connect */}
+            <MemberProfile />
 
             <button
               onClick={() => setIsDiscountModalOpen(true)}
@@ -315,7 +320,9 @@ function HomeContent() {
 export default function Home() {
   return (
     <LanguageProvider>
-      <HomeContent />
+      <AuthProvider>
+        <HomeContent />
+      </AuthProvider>
     </LanguageProvider>
   );
 }
