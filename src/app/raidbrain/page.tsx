@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import RaidBrainDemo from '@/components/RaidBrainDemo';
+import SubpageCtaBox from '@/components/SubpageCtaBox';
 import Link from 'next/link';
 import { ArrowLeft, Bot, Sparkles, ShieldCheck, Users, Zap } from 'lucide-react';
 
@@ -70,6 +71,9 @@ export default function RaidBrainPage() {
           </div>
         </div>
       </div>
+
+      {/* High-Converting Pro Purchase / Free Trial Card */}
+      <SubpageCtaBox variant="raidbrain" />
     </div>
   );
 }

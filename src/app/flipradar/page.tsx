@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ArbitrageFeed from '@/components/ArbitrageFeed';
+import SubpageCtaBox from '@/components/SubpageCtaBox';
 import Link from 'next/link';
 import { ArrowLeft, Zap, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
 
@@ -71,6 +72,9 @@ export default function FlipRadarPage() {
           </div>
         </div>
       </div>
+
+      {/* High-Converting Pro Purchase / Free Trial Card */}
+      <SubpageCtaBox variant="flipradar" />
     </div>
   );
 }

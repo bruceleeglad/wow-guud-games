@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import KeepOrToss from '@/components/KeepOrToss';
+import SubpageCtaBox from '@/components/SubpageCtaBox';
 import Link from 'next/link';
 import { ArrowLeft, Search, Download, ShieldCheck, CheckCircle2, Sparkles } from 'lucide-react';
 
@@ -90,6 +91,9 @@ export default function KeepOrTossPage() {
           </div>
         </div>
       </div>
+
+      {/* High-Converting Pro Purchase / Free Trial Card */}
+      <SubpageCtaBox variant="keep-or-toss" />
     </div>
   );
 }
