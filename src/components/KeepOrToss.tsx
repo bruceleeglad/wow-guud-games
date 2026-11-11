@@ -33,14 +33,62 @@ export default function KeepOrToss() {
       (item.name_de && item.name_de.toLowerCase().includes(q)) ||
       (item.name_fr && item.name_fr.toLowerCase().includes(q)) ||
       (item.name_es && item.name_es.toLowerCase().includes(q)) ||
-      item.reason.toLowerCase().includes(q) ||
+      (item.name_da && item.name_da.toLowerCase().includes(q)) ||
+      (item.reason_en && item.reason_en.toLowerCase().includes(q)) ||
       (item.reason_de && item.reason_de.toLowerCase().includes(q)) ||
       (item.reason_fr && item.reason_fr.toLowerCase().includes(q)) ||
-      (item.reason_es && item.reason_es.toLowerCase().includes(q));
+      (item.reason_es && item.reason_es.toLowerCase().includes(q)) ||
+      (item.reason_da && item.reason_da.toLowerCase().includes(q));
 
     const matchesCategory = selectedCategory === 'Alle' || item.category === selectedCategory;
     return matchesQuery && matchesCategory;
   });
+
+  const getVerdictLabel = (verdict: 'KEEP' | 'TOSS' | 'AUCTION') => {
+    if (verdict === 'KEEP') {
+      if (lang === 'de') return 'BEHALTEN';
+      if (lang === 'fr') return 'GARDER';
+      if (lang === 'es') return 'GUARDAR';
+      if (lang === 'da') return 'BEHOLD';
+      return 'KEEP';
+    }
+    if (verdict === 'AUCTION') {
+      if (lang === 'fr') return 'FLIP HV';
+      if (lang === 'es') return 'FLIP SUBASTA';
+      return 'AH FLIP';
+    }
+    if (verdict === 'TOSS') {
+      if (lang === 'de') return 'HÄNDLER';
+      if (lang === 'fr') return 'MARCHAND';
+      if (lang === 'es') return 'VENDER';
+      return 'VENDOR';
+    }
+    return verdict;
+  };
+
+  const getCategoryLabel = (cat: string) => {
+    if (cat === 'Crafting') return t('cat_crafting');
+    if (cat === 'Quest Item') return t('cat_quest');
+    if (cat === 'Consumable') return t('cat_consumable');
+    if (cat === 'Gear') return t('cat_gear');
+    return cat;
+  };
+
+  const vendorLabel = {
+    en: 'Vendor:',
+    de: 'Händler:',
+    fr: 'Marchand :',
+    es: 'Comerciante:',
+    da: 'Vendor:',
+  }[lang] || 'Vendor:';
+
+  const ahLabel = {
+    en: 'AH Median:',
+    de: 'AH Median:',
+    fr: 'Médiane HV :',
+    es: 'Mediana Subasta:',
+    da: 'AH Median:',
+  }[lang] || 'AH Median:';
 
   return (
     <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl">
@@ -72,20 +120,20 @@ export default function KeepOrToss() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('kt_search_ph')}
-          className="w-full bg-neutral-950/80 border border-neutral-700/80 rounded-xl pl-12 pr-4 py-3.5 text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500/50 transition-all text-base"
+          className="w-full bg-neutral-950/80 border border-neutral-700/80 rounded-xl pl-12 pr-4 py-3.5 text-white placeholder-neutral-500 focus:outline-none focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500/50 text-sm font-medium"
         />
       </div>
 
-      {/* Filter Tabs */}
+      {/* Category Pills */}
       <div className="flex flex-wrap gap-2 mb-6">
         {categories.map((cat) => (
           <button
             key={cat.key}
             onClick={() => setSelectedCategory(cat.key)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               selectedCategory === cat.key
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                : 'bg-neutral-800/60 text-neutral-400 hover:text-white border border-transparent'
+                ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20'
+                : 'bg-neutral-800/80 text-neutral-400 hover:bg-neutral-700 hover:text-white'
             }`}
           >
             {cat.label}
@@ -97,22 +145,25 @@ export default function KeepOrToss() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredItems.map((item) => {
           const displayName =
-            lang === 'de' && item.name_de
-              ? item.name_de
-              : lang === 'fr' && item.name_fr
-              ? item.name_fr
-              : lang === 'es' && item.name_es
-              ? item.name_es
-              : item.name;
+            lang === 'de' ? item.name_de :
+            lang === 'fr' ? item.name_fr :
+            lang === 'es' ? item.name_es :
+            lang === 'da' ? item.name_da :
+            item.name;
 
           const displayReason =
-            lang === 'de' && item.reason_de
-              ? item.reason_de
-              : lang === 'fr' && item.reason_fr
-              ? item.reason_fr
-              : lang === 'es' && item.reason_es
-              ? item.reason_es
-              : item.reason;
+            lang === 'de' ? item.reason_de :
+            lang === 'fr' ? item.reason_fr :
+            lang === 'es' ? item.reason_es :
+            lang === 'da' ? item.reason_da :
+            item.reason_en;
+
+          const displayForeverNote =
+            lang === 'de' ? item.foreverNote_de :
+            lang === 'fr' ? item.foreverNote_fr :
+            lang === 'es' ? item.foreverNote_es :
+            lang === 'da' ? item.foreverNote_da :
+            item.foreverNote_en;
 
           return (
             <div
@@ -141,12 +192,12 @@ export default function KeepOrToss() {
                       >
                         {displayName}
                       </h3>
-                      {displayName !== item.name && (
+                      {lang !== 'en' && displayName !== item.name && (
                         <span className="text-[11px] text-neutral-500 font-mono block">
                           EN: {item.name}
                         </span>
                       )}
-                      <span className="text-xs text-neutral-500">{item.category}</span>
+                      <span className="text-xs text-neutral-500">{getCategoryLabel(item.category)}</span>
                     </div>
                   </div>
 
@@ -154,17 +205,17 @@ export default function KeepOrToss() {
                   <div>
                     {item.verdict === 'KEEP' && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs tracking-wide">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> KEEP
+                        <CheckCircle2 className="w-3.5 h-3.5" /> {getVerdictLabel('KEEP')}
                       </span>
                     )}
                     {item.verdict === 'AUCTION' && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-xs tracking-wide">
-                        <TrendingUp className="w-3.5 h-3.5" /> AH FLIP
+                        <TrendingUp className="w-3.5 h-3.5" /> {getVerdictLabel('AUCTION')}
                       </span>
                     )}
                     {item.verdict === 'TOSS' && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold text-xs tracking-wide">
-                        <XCircle className="w-3.5 h-3.5" /> VENDOR
+                        <XCircle className="w-3.5 h-3.5" /> {getVerdictLabel('TOSS')}
                       </span>
                     )}
                   </div>
@@ -172,11 +223,11 @@ export default function KeepOrToss() {
 
                 <p className="text-sm text-neutral-300 mt-2 leading-relaxed">{displayReason}</p>
 
-                {item.foreverNote && (
+                {displayForeverNote && (
                   <div className="mt-3 p-2.5 rounded-lg bg-amber-950/20 border border-amber-500/20 text-xs text-amber-200/90 flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     <span>
-                      <strong>Forever:</strong> {item.foreverNote}
+                      <strong>Forever:</strong> {displayForeverNote}
                     </span>
                   </div>
                 )}
@@ -185,10 +236,10 @@ export default function KeepOrToss() {
               {/* Price Footer */}
               <div className="flex items-center justify-between border-t border-neutral-800/80 pt-3 mt-4 text-xs">
                 <span className="text-neutral-500">
-                  Vendor: <strong className="text-neutral-300">{item.vendorPrice}</strong>
+                  {vendorLabel} <strong className="text-neutral-300">{item.vendorPrice}</strong>
                 </span>
                 <span className="text-neutral-500">
-                  AH Median: <strong className="text-amber-400 font-mono font-semibold">{item.ahMedianPrice}</strong>
+                  {ahLabel} <strong className="text-amber-400 font-mono font-semibold">{item.ahMedianPrice}</strong>
                 </span>
               </div>
             </div>
