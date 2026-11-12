@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import SiteShell from '@/components/SiteShell';
+import AnalyticsTracker from '@/components/AnalyticsTracker';
 
 export const metadata: Metadata = {
   title: 'WoW Guud Games | FlipRadar & RaidBrain AI – WoW: Forever & Retail',
@@ -81,6 +82,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-neutral-950 text-neutral-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-black overflow-x-hidden w-full max-w-full">
+        <AnalyticsTracker />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
