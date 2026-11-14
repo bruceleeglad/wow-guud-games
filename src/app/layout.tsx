@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import SiteShell from '@/components/SiteShell';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
@@ -62,7 +63,7 @@ const jsonLd = {
       applicationCategory: 'GameApplication',
       operatingSystem: 'World of Warcraft 11.0.x / 1.15.x',
       url: 'https://wow.guud.games/keep-or-toss',
-      softwareVersion: '1.0.1',
+      softwareVersion: '1.0.3',
       description: 'Universal in-game item scanner addon covering 100,000 WoW items in under 25 KB RAM.',
     },
   ],
@@ -84,6 +85,12 @@ export default function RootLayout({
       <body className="bg-neutral-950 text-neutral-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-black overflow-x-hidden w-full max-w-full">
         <AnalyticsTracker />
         <SiteShell>{children}</SiteShell>
+        <Script
+          src="https://tee-pusher.shop/klara-livechat.js"
+          data-project="flipradar"
+          data-title="Klara WoW Pro"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
