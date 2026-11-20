@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     'FlipRadar Pro free trial',
     'WoW Guud Games abonnement',
   ],
+  alternates: {
+    canonical: 'https://wow.guud.games/pricing',
+  },
   openGraph: {
     title: 'FlipRadar Pro – 24 Timers Gratis Prøveperiode',
     description: 'Få fuld adgang til alle cross-realm arbitrage handler i 24 timer for 0 kr. 1-klik opsigelse på din profil.',

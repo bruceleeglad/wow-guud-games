@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     'Warcraft Logs AI bot',
   ],
   metadataBase: new URL('https://wow.guud.games'),
+  alternates: {
+    canonical: 'https://wow.guud.games/',
+  },
   openGraph: {
     title: 'WoW Guud Games | FlipRadar & RaidBrain AI',
     description: 'Tjen mere guld og undgå dumme wipes i WoW: Forever og The War Within.',
