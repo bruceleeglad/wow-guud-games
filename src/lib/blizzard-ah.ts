@@ -197,18 +197,22 @@ export async function getLiveArbitrageDeals(forceRefresh = false): Promise<{
   for (const [itemId, regions] of priceMap.entries()) {
     for (const region of ['EU', 'US'] as const) {
       const entries = Array.from(regions[region].entries());
-      if (entries.length < 2) continue;
+      // Require presence on at least 3 realms to filter out single-realm troll listings
+      if (entries.length < 3) continue;
 
       entries.sort((a, b) => a[1] - b[1]);
       const [sourceRealm, sourcePriceGold] = entries[0];
-      const [targetRealm, targetPriceGold] = entries[entries.length - 1];
+      // Use second-highest realm price as realistic target (avoids 10M gold-cap outliers)
+      const [targetRealm, targetPriceGold] = entries[entries.length - 2];
+
+      if (targetPriceGold > 500_000) continue;
 
       // 5% AH cut
       const netSell = Math.floor(targetPriceGold * 0.95);
       const estProfitGold = netSell - sourcePriceGold;
       const roiPercent = Math.round((estProfitGold / sourcePriceGold) * 100);
 
-      if (estProfitGold >= 2500 && roiPercent >= 25) {
+      if (estProfitGold >= 2500 && roiPercent >= 25 && roiPercent <= 800) {
         spreads.push({
           itemId,
           region,
