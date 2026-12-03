@@ -269,8 +269,8 @@ export default function ArbitrageFeed() {
       {/* Deals List */}
       <div className="space-y-3.5">
         {filteredDeals.map((deal, idx) => {
-          // If not Pro, only allow 2 small deals; lock all deals with >20,000g profit or idx >= 2
-          const isLocked = !isProUser && (idx >= 2 || deal.estProfitGold > 20000);
+          // Always show the first 2 live deals free for guests; lock deals #3+ for Pro/24h Trial
+          const isLocked = !isProUser && idx >= 2;
 
           return (
             <div
