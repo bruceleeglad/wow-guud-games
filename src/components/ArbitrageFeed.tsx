@@ -24,11 +24,11 @@ export default function ArbitrageFeed() {
   const { t, lang } = useLanguage();
   const { user, startTrial } = useAuth();
 
-  const [deals, setDeals] = useState<ArbitrageDeal[]>(ARBITRAGE_DEALS);
+  const [deals, setDeals] = useState<ArbitrageDeal[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedTsmId, setCopiedTsmId] = useState<string | null>(null);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [lastRefreshedSec, setLastRefreshedSec] = useState(6);
+  const [isRefreshing, setIsRefreshing] = useState(true);
+  const [lastRefreshedSec, setLastRefreshedSec] = useState(0);
 
   // Filters
   const [search, setSearch] = useState('');
@@ -36,26 +36,38 @@ export default function ArbitrageFeed() {
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'gear' | 'pets' | 'mats' | 'recipes' | 'mounts'>('all');
   const [minProfitFilter, setMinProfitFilter] = useState<number>(0);
 
+  const fetchLiveDeals = async (forceRefresh = false) => {
+    setIsRefreshing(true);
+    try {
+      const res = await fetch(`/api/arbitrage/live${forceRefresh ? '?refresh=1' : ''}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (data.status === 'live' && Array.isArray(data.deals)) {
+        setDeals(data.deals);
+        setLastRefreshedSec(0);
+      } else {
+        setDeals([]);
+      }
+    } catch {
+      setDeals([]);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchLiveDeals(false);
+  }, []);
+
   // Timer tick for "X seconds ago"
   useEffect(() => {
     const interval = setInterval(() => {
-      setLastRefreshedSec((prev) => (prev > 50 ? 5 : prev + 3));
+      setLastRefreshedSec((prev) => prev + 3);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
 
   const handleRefresh = () => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      // Simulate live price tick fluctuations
-      const shuffled = [...ARBITRAGE_DEALS].map((d) => ({
-        ...d,
-        detectedMinutesAgo: Math.max(1, Math.floor(Math.random() * 8) + 1),
-      }));
-      setDeals(shuffled);
-      setIsRefreshing(false);
-      setLastRefreshedSec(1);
-    }, 600);
+    fetchLiveDeals(true);
   };
 
   const handleCopy = (id: string, name: string) => {
