@@ -46,12 +46,19 @@ export async function GET(req: NextRequest) {
       return true;
     });
 
-    return NextResponse.json({
-      status: 'live',
-      updatedAt,
-      totalFound: filtered.length,
-      deals: filtered,
-    });
+    return NextResponse.json(
+      {
+        status: 'live',
+        updatedAt,
+        totalFound: filtered.length,
+        deals: filtered,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=3600',
+        },
+      }
+    );
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Ukendt fejl ved hentning af Blizzard AH data';
     return NextResponse.json(
