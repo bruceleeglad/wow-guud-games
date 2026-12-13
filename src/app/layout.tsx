@@ -89,6 +89,11 @@ export default function RootLayout({
         <AnalyticsTracker />
         <SiteShell>{children}</SiteShell>
         <Script
+          src="https://stats.guud.pro/script.js"
+          data-website-id="2b04e4d8-0b18-407c-8aad-fb73d5e70092"
+          strategy="afterInteractive"
+        />
+        <Script
           src="https://tee-pusher.shop/klara-livechat.js"
           data-project="flipradar"
           data-title="Klara WoW Pro"
