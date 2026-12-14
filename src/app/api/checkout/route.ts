@@ -56,11 +56,12 @@ export async function POST(req: NextRequest) {
                   description: targetPlan.desc,
                 },
                 unit_amount: Math.round(finalPriceDkk * 100),
+                recurring: { interval: 'month' },
               },
               quantity: 1,
             },
           ],
-          mode: 'payment',
+          mode: 'subscription',
           success_url: `${baseUrl}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: `${baseUrl}/pricing`,
           client_reference_id: orderId,
@@ -73,7 +74,6 @@ export async function POST(req: NextRequest) {
           branding_settings: {
             display_name: 'WoW: Guud Games',
           },
-          invoice_creation: { enabled: true },
         });
 
         if (session.url) {
