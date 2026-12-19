@@ -5,9 +5,9 @@ import SiteShell from '@/components/SiteShell';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 
 export const metadata: Metadata = {
-  title: 'WoW Guud Games | FlipRadar & RaidBrain AI – WoW: Forever & Retail',
+  title: 'WoW Guud Games | FlipRadar™ & Keep or Toss™ – WoW Gold Tools',
   description:
-    'Live Cross-Realm Arbitrage, Keep or Toss™ Item Scanner og AI-drevet Post-Wipe Debrief Discord Bot for World of Warcraft.',
+    'Live Cross-Realm Auction House Arbitrage, Keep or Toss™ Item Scanner Addon, and RaidBrain AI for World of Warcraft (Retail & Classic+).',
   keywords: [
     'WoW Forever',
     'WoW Classic+',
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     'RaidBrain',
     'World of Warcraft gold sniping',
     'Keep or Toss WoW',
+    'WoW cross realm arbitrage',
     'Warcraft Logs AI bot',
   ],
   metadataBase: new URL('https://wow.guud.games'),
@@ -22,11 +23,11 @@ export const metadata: Metadata = {
     canonical: 'https://wow.guud.games/',
   },
   openGraph: {
-    title: 'WoW Guud Games | FlipRadar & RaidBrain AI',
-    description: 'Tjen mere guld og undgå dumme wipes i WoW: Forever og The War Within.',
+    title: 'WoW Guud Games | FlipRadar™ & Keep or Toss™',
+    description: 'Make more gold and avoid wipes in World of Warcraft: The War Within & Classic+.',
     url: 'https://wow.guud.games',
     siteName: 'WoW Guud Games',
-    locale: 'da_DK',
+    locale: 'en_US',
     type: 'website',
   },
 };
@@ -39,7 +40,7 @@ const jsonLd = {
       '@id': 'https://wow.guud.games/#website',
       url: 'https://wow.guud.games',
       name: 'WoW Guud Games',
-      description: 'Live Cross-Realm Arbitrage og AI Værktøjer til World of Warcraft',
+      description: 'Live Cross-Realm Arbitrage and AI Tools for World of Warcraft',
       publisher: {
         '@type': 'Organization',
         name: 'Guud Games',
@@ -54,8 +55,8 @@ const jsonLd = {
       url: 'https://wow.guud.games/flipradar',
       offers: {
         '@type': 'Offer',
-        price: '39.00',
-        priceCurrency: 'DKK',
+        price: '5.00',
+        priceCurrency: 'USD',
         priceValidUntil: '2027-12-31',
       },
       description: 'Real-time cross-realm auction house arbitrage scanner for World of Warcraft.',
@@ -64,9 +65,9 @@ const jsonLd = {
       '@type': 'SoftwareApplication',
       name: 'Keep or Toss™',
       applicationCategory: 'GameApplication',
-      operatingSystem: 'World of Warcraft 11.0.x / 1.15.x',
+      operatingSystem: 'World of Warcraft 12.1.x / 11.0.x / 1.15.x',
       url: 'https://wow.guud.games/keep-or-toss',
-      softwareVersion: '1.0.3',
+      softwareVersion: '1.0.4',
       description: 'Universal in-game item scanner addon covering 100,000 WoW items in under 25 KB RAM.',
     },
   ],
@@ -78,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="da" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth">
       <head>
         <script
           type="application/ld+json"
